@@ -76,8 +76,7 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p> Summary What’s up folks! In this post, we’re going to set up a simple, small AD homelab for CRTP prep and polishing our Red Team skills. There are already a number of practical AD homelab guides and YouTube videos out there, but for some reason, I found most of them difficult to follow. That’s why I decided to create my own and document the process here (so I don’t forget it myself!) Setting up an AD homelab is crucial if you are serious about Red Teaming. Homelabbing helps you understand both sides of the coin; you’ll understand why an attack works because you were the one who set up that misconfiguration in the first place. This changed my perspective on how I approach AD environments and truly helped me in my CRTP journey.
-I’m not a big fan of theory, so let’s get our hands dirty!&#34;
+    <p> Summary What’s up folks! In this post, we’re going to set up a simple, small AD homelab for CRTP prep and polishing our Red Team skills. There are already a number of practical AD homelab guides and YouTube videos out there, but for some reason, I found most of them difficult to follow. That’s why I decided to create my own and document the process here (so I don’t forget it myself!)
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2026-03-11 23:47:00 +0530 IST'>March 11, 2026</span>&nbsp;·&nbsp;<span>n0rmh3ll</span></footer>
@@ -90,9 +89,11 @@ I’m not a big fan of theory, so let’s get our hands dirty!&#34;
     </h2>
   </header>
   <div class="entry-content">
-    <p>Introduction Active Directory environments are designed with multiple safety mechanisms to prevent accidental or malicious privilege escalation—even by administrators. One such mechanism is AdminSDHolder, which quietly enforces strict permissions on high-privilege objects.
-At first glance, this protection may seem like an obstacle. But when understood correctly, it can become a powerful persistence mechanism.
-What are we looking at ? Let’s say we already have Domain Admin privileges in a domain. At that point, there’s almost nothing we can’t do. Full control, full access.
+    <p> Introduction What’s up folks!
+In Active Directory, not every user and group is treated equally. Some accounts have access to critical domain resources, and compromising them can potentially give an attacker control over the entire domain.
+Think about groups like:
+Domain Admins Enterprise Admins Schema Admins Administrators Account Operators Backup Operators Server Operators These are some of the high-privileged groups that Active Directory considers protected.
+Now, imagine an administrator accidentally changes the permissions of one of these groups. Or, even worse, an attacker with sufficient privileges modifies its ACL to maintain access.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-17 00:00:00 +0000 UTC'>December 17, 2025</span>&nbsp;·&nbsp;<span>n0rmh3ll</span></footer>

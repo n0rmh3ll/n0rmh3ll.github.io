@@ -76,9 +76,11 @@
     </h2>
   </header>
   <div class="entry-content">
-    <p>Introduction Active Directory environments are designed with multiple safety mechanisms to prevent accidental or malicious privilege escalation—even by administrators. One such mechanism is AdminSDHolder, which quietly enforces strict permissions on high-privilege objects.
-At first glance, this protection may seem like an obstacle. But when understood correctly, it can become a powerful persistence mechanism.
-What are we looking at ? Let’s say we already have Domain Admin privileges in a domain. At that point, there’s almost nothing we can’t do. Full control, full access.
+    <p> Introduction What’s up folks!
+In Active Directory, not every user and group is treated equally. Some accounts have access to critical domain resources, and compromising them can potentially give an attacker control over the entire domain.
+Think about groups like:
+Domain Admins Enterprise Admins Schema Admins Administrators Account Operators Backup Operators Server Operators These are some of the high-privileged groups that Active Directory considers protected.
+Now, imagine an administrator accidentally changes the permissions of one of these groups. Or, even worse, an attacker with sufficient privileges modifies its ACL to maintain access.
 ...</p>
   </div>
   <footer class="entry-footer"><span title='2025-12-17 00:00:00 +0000 UTC'>December 17, 2025</span>&nbsp;·&nbsp;<span>n0rmh3ll</span></footer>
