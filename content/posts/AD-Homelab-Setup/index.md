@@ -4,152 +4,177 @@ date: 2026-03-11T23:47:00+05:30
 draft: false # Change to false when you want it to appear on the site
 tags: ["Active Directory", "HomeLab", "Red Team Dairy", "Red Teaming", "Windows Server"]
 showToc: true
-TocOpen: false 
+TocOpen: false
 description: "Building a cost-effective, high-performance Active Directory Home lab for Red Team research and CRTP practice."
 ---
 
 ---
 
 ## Summary
-What’s up folks! In this post, we’re going to set up a simple, small AD homelab for **CRTP** prep and polishing our Red Team skills. There are already a number of practical AD homelab guides and YouTube videos out there, but for some reason, I found most of them difficult to follow. That’s why I decided to create my own and document the process here (so I don’t forget it myself!) <br> <br>
-Setting up an AD homelab is crucial if you are serious about Red Teaming. Homelabbing helps you understand both sides of the coin; you’ll understand why an attack works because you were the one who set up that misconfiguration in the first place. This changed my perspective on how I approach AD environments and truly helped me in my **CRTP journey**.<br>
-<br>
-I’m not a big fan of theory, so let’s get our hands dirty!"
+
+What’s up folks! In this post, we're going to set up a simple, small AD homelab for **CRTP** prep and polishing our Red Team skills. There are already a number of practical AD homelab guides and YouTube videos out there, but for some reason, I found most of them difficult to follow. That's why I decided to create my own and document the process here (so I don't forget it myself!)
+
+Setting up an AD homelab is crucial if you are serious about Red Teaming. Homelabbing helps you understand both sides of the coin; you'll understand why an attack works because you were the one who set up that misconfiguration in the first place. This changed my perspective on how I approach AD environments and truly helped me in my **CRTP journey**.
+
+I'm not a big fan of theory, so let's get our hands dirty!
 
 ## Network Diagram
 
+![Network Map](network.png)
 
-![Netowrk Map](network.png)
 <p style="color: #ff2e2e; background: #1a1a1a; padding: 10px; border: 1px dashed #ff5555; font-family: monospace;">
-    Keep in mind: The attacker machine sits outside the domain. We’re starting as an outsider with no "built-in" trust.
+    Keep in mind: The attacker machine sits outside the domain. We're starting as an outsider with no "built-in" trust.
 </p>
 
 ---
 
 ## Prerequisites
-* I am using Windows Server 2022 Evaluation in this blog because Server 2025 is still very new and Server 2022 is much balanced and updated + Windows Server 2022 Evaluation comes with a 180-day trial period.
-* We would have 2 client machines to setup and pactice misconfigurations : window 11 Enterprise and Ubuntu 25.10
-* For AD homelabbing, Windows 11 Enterprise is significantly superior to Home, though Windows 11 Pro is usually the most practical choice for most users. Windows 11 Home lacks the ability to join a domain, making it unusable for Active Directory client simulation
+
+* I am using Windows Server 2022 Evaluation in this blog because Server 2022 is a stable option for building an AD lab. It also comes with a 180-day evaluation period.
+* We would have 2 client machines to set up and practice misconfigurations: Windows 11 Enterprise and Ubuntu Desktop.
+* For AD homelabbing, Windows 11 Pro or Enterprise is suitable. Windows 11 Home does not support traditional Active Directory Domain Join, so it is not suitable for this particular lab setup.
+
 <br>
-<br>
-Download Links :
+
+Download Links:
+
 1. Server 2022: https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022
-2. Windows 11 : https://www.microsoft.com/en-in/evalcenter/evaluate-windows-11-enterprise
-3. Ubuntu     : https://ubuntu.com/download/desktop
+2. Windows 11: https://www.microsoft.com/en-in/evalcenter/evaluate-windows-11-enterprise
+3. Ubuntu: https://ubuntu.com/download/desktop
 
 ---
 
 ## AD configuration and setup
 
-### Server 2022 setup 
+### Server 2022 setup
 
-Download and Install [Windows Server 2022 Evaluation](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) 
+Download and Install [Windows Server 2022 Evaluation](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022)
+
 <br>
-* Select Desktop Experience During installation
+
+* Select Desktop Experience During installation.
 
 ![Select Desktop Experience During installation](image.png)
-* Custom Installation
-![alt text](image-1.png)
 
-Select your Disk and Install. It might take a few minutes to completely install
+* Select Custom Installation.
 
-After the installation completes, setup new Password and Login to the server
+![Custom Installation](image-1.png)
 
-First thing we need to do after login is to Configure IP settings :
+Select your Disk and Install. It might take a few minutes to completely install.
 
-Internal IP of Server would be `192.168.122.10` According to our [Network Diagram](#summary)
+After the installation completes, set up a new Password and Login to the server.
 
-Go to :
+First thing we need to do after login is to Configure IP settings:
+
+Internal IP of Server would be `192.168.122.10` According to our [Network Diagram](#summary).
+
+Go to:
+
 ```
-Control Panel → Network and Internet → Network and Sharing Center → Change 
+Control Panel → Network and Internet → Network and Sharing Center → Change
 adapter settings → Right click (Properties)
 ```
-There Click properties of `ipv4` And Turn off `ipv6` (Optional)
 
-Edit and add 
+There, Click properties of `IPv4`.
+
+We can leave `IPv6` enabled. Disabling IPv6 is not required for this lab.
+
+Edit and add:
+
 ```
 IP Address : 192.168.122.10
 Subnet     : 255.255.255.0
 Gateway    : 192.168.122.1
 DNS        : 192.168.122.10
 ```
-![alt text](image-2.png)
+
+![IP Configuration](image-2.png)
 
 ---
 
-Next Rename our Computer 
+Next Rename our Computer.
 
 ```
 Server Manager → Local Server → Computer Name → Change
 ```
-Change it to `DC01` and this will prompt a `Restart`
-![alt text](image-3.png)
+
+Change it to `DC01` and this will prompt a `Restart`.
+
+![Rename Computer](image-3.png)
 
 <br>
 
-Now the most important Step :  Install Active Directory Domain Services
+Now the most important Step: Install Active Directory Domain Services.
 
-Go to 
+Go to:
+
 ```
-server manager → Manage → Add Roles and Features
+Server Manager → Manage → Add Roles and Features
 ```
-There select Active Directory Domain Services ( Second Option) and Install
 
+There, select `Active Directory Domain Services` and Install.
 
-After Sucessfull installation, Click `Promote Server to Domain Controller` Option in Manage. It will promote our computer to DC (Domain Controller)
+After Successful installation, Click `Promote this server to a domain controller` Option in Server Manager. It will promote our computer to DC (Domain Controller).
 
-![alt text](image-4.png)
+![Promote Server to Domain Controller](image-4.png)
 
-Select `Add a New Forest` and Name the domain `corp.local` (You can name anything you like)
+Select `Add a New Forest` and Name the domain `corp.local` (You can name anything you like).
 
-![alt text](image-5.png)
+![Add a New Forest](image-5.png)
 
-Create a new DSRM password and click Install
+Create a new DSRM password and click Install.
 
->The DSRM password serves as a local administrator credential required to access and repair a Domain Controller when Active Directory services are offline or inaccessible. It provides a critical "backdoor" for system recovery and database restoration during emergency maintenance scenarios
+> The DSRM password is a recovery credential used to access a Domain Controller in Directory Services Restore Mode. It is required for certain Active Directory recovery and maintenance operations when the normal directory services are unavailable.
 
-Leave everything else by Default and click next
+Leave everything else by Default and click Next.
 
-Install and it will force `Restart`
+Install and it will force a `Restart`.
 
 If you have done everything correctly, you will see the screen below:
-![alt text](image-6.png)
 
-Done! 
-* We have finished the `Windows Server` installation, 
-* Promoted the server to a `Domain Controller`, and 
-* Established the `corp.local` forest
+![Domain Controller Setup](image-6.png)
+
+Done!
+
+* We have finished the `Windows Server` installation.
+* Promoted the server to a `Domain Controller`.
+* Established the `corp.local` forest.
 
 <p style="color: #99c5a3; background: #1a1a1a; padding: 10px; border: 1px dashed #a34545; font-family: monospace;">
-    We Still need to tweak Firewall and Some settings in order to start "Attacking" the DC, Those will be covered in the Second Part of the Blog
+    We still need to configure the Firewall and some additional settings in order to start "Attacking" the DC. Those will be covered in the Second Part of the Blog.
 </p>
 
 ---
 
 ### Windows Client Domain Join
 
-So that we created a new forest `corp.local` and new DC, Let's add some client machines to the domain.
+So that we created a new forest `corp.local` and a new DC, let's add some client machines to the domain.
 
-We are installing and joining our [Windows 11](https://www.microsoft.com/en-in/evalcenter/evaluate-windows-11-enterprise)  to DC and form our attack chain
+We are installing and joining our [Windows 11](https://www.microsoft.com/en-in/evalcenter/evaluate-windows-11-enterprise) machine to the DC and forming our attack chain.
 
-After selecting the disk and everything the Windows will start installing
-![alt text](image-7.png)
+After selecting the disk and everything, Windows will start installing.
 
-During the final setup click `Sign-in Options` to Join Domain
-![alt text](image-8.png)
+![Windows Installation](image-7.png)
 
-then Select `Domain Join Instead` and Create a local account
-![alt text](image-9.png)
+During the final setup, click `Sign-in Options` to Join Domain.
 
-Wait for the installation to finish and login to Windows 11
+![Sign-in Options](image-8.png)
 
-Same as in Server here also we need to Configure IP settings first
+Then Select `Domain Join Instead` and Create a local account.
+
+![Domain Join Instead](image-9.png)
+
+Wait for the installation to finish and login to Windows 11.
+
+Same as in Server, here also we need to Configure IP settings first.
+
 ```
-Control Panel → Network and Internet → Network and Sharing Center → Change 
+Control Panel → Network and Internet → Network and Sharing Center → Change
 adapter settings → Right click (Properties)
 ```
 
-Change it to 
+Change it to:
+
 ```
 IP Address : 192.168.122.15
 Subnet     : 255.255.255.0
@@ -157,120 +182,273 @@ Gateway    : 192.168.122.1
 DNS        : 192.168.122.10
 ```
 
-> In Active Directory, computers don’t directly know where the Domain Controller is. Instead, they uses DNS to discover Domain Controllers and services, so clients must use the DC as their DNS server.
+> In Active Directory, computers don't directly know where the Domain Controller is. Instead, they use DNS to discover Domain Controllers and services. That's why clients must use the DC as their DNS server.
 
-![alt text](image-10.png)
+![Windows Client IP Configuration](image-10.png)
 
-Next Rename the PC inside `Settings → System → About → Rename this PC`
+Next Rename the PC inside:
 
-Renamed into `Win-Client` and `Restart`
-![alt text](image-12.png)
+`Settings → System → About → Rename this PC`
 
-Now We Join the windows client to Domain
+Rename it to `Win-Client` and `Restart`.
 
-Navigate to 
+![Rename Windows Client](image-12.png)
+
+Now We Join the Windows client to Domain.
+
+Navigate to:
+
 ```
 Settings → System → About → Domain or Workgroup → Computer Name → Change
 ```
 
-Here select Member of `Domain` and type domain name `corp.local` save and it will ask for Administrator password of DC 
+Here select Member of `Domain` and type the domain name `corp.local`. Save it and it will ask for the Administrator credentials of the DC.
 
-![alt text](image-13.png)
+![Join Windows Domain](image-13.png)
 
-If you succeed you will get similar message as below
-![alt text](image-15.png)
+If you succeed, you will get a similar message as below.
 
-The system will restart and Done !<br>
-We have joined Windows client machine to Domain !!
+![Successful Domain Join](image-15.png)
+
+The system will restart and Done!
+
+We have joined our Windows client machine to the Domain!!
 
 ---
 
 ### Linux Client Domain Join
 
-Now let's install [Ubuntu](https://ubuntu.com/download/desktop) and Join Domain
+Now let's install [Ubuntu](https://ubuntu.com/download/desktop) and Join Domain.
 
-Configure Ubuntu and start Installation
+Configure Ubuntu and start Installation.
 
-Once the installation completes Add DNS server in Network settings. <br><br>
-`Open Wifi settings -> Select Network -> Network Option -> IPV4 Settings`
+Once the installation completes, we need to configure the DNS server.
+
+Open:
+
+`Settings → Network → Select your active connection → IPv4`
+
+Set:
 
 ```
 IPv4 Method → Automatic (DHCP)
-DNS → 192.168.122.10
+DNS         → 192.168.122.10
 ```
-![alt text](image-18.png)
 
-Next Change Computer name
+If you are using a static IP instead of DHCP, configure the IP address, subnet mask and gateway according to your network.
+
+![Ubuntu DNS Configuration](image-18.png)
+
+Next Change Computer name.
+
 ```
 sudo hostnamectl set-hostname ubuntu-client.corp.local
 ```
 
-Now an important step. Let's edit `resolv.conf` file
+Now an important step. We need to make sure Ubuntu is using our Domain Controller as its DNS server.
 
-Add this to the bottom of `/etc/resolv.conf`
-```
-nameserver 192.168.122.10
-search corp.local
-```
-![alt text](image-19.png)
+On modern Ubuntu Desktop installations, `/etc/resolv.conf` is commonly managed by `systemd-resolved`. Directly editing this file is not a reliable way to configure permanent DNS settings because it can be overwritten by the network manager.
 
-Check if the Client can communicate with `DC`
+Instead, we can configure `systemd-resolved`.
+
+Open:
+
+```
+sudo nano /etc/systemd/resolved.conf
+```
+
+Add or modify the following entries:
+
+```ini
+[Resolve]
+DNS=192.168.122.10
+Domains=corp.local
+```
+
+Save the file and restart the service:
+
+```
+sudo systemctl restart systemd-resolved
+```
+
+Now verify the DNS configuration:
+
+```
+resolvectl status
+```
+
+Make sure `192.168.122.10` is listed as a DNS server and that `corp.local` is configured as a search domain.
+
+**Note:** If your network interface receives DNS settings through DHCP or NetworkManager, it may also provide additional DNS servers. For AD domain operations, make sure the Domain Controller is actually being used to resolve the AD domain and its service records.
+
+Now let's check if the Client can communicate with the DC.
+
+First, check basic domain name resolution:
 
 ```
 nslookup corp.local
 ```
-Everything good if the output shows similar to below
-![alt text](image-20.png)
+
+The output should resolve to the IP address of our Domain Controller.
+
+![DNS Resolution](image-20.png)
+
+But that's not enough. Active Directory uses DNS SRV records to help clients discover Domain Controllers and services such as LDAP and Kerberos.
+
+So let's verify those records as well:
+
+```
+nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.local
+```
+
+```
+nslookup -type=SRV _kerberos._tcp.corp.local
+```
+
+Both queries should return the relevant service records for our Domain Controller.
+
 <br>
 
-Now We Join the Ubuntu client to Domain
+Now We Join the Ubuntu client to Domain.
+
+First, let's discover the domain:
 
 ```
 realm discover corp.local
 ```
-![alt text](image-21.png)
+
+This should display information about the domain, including the Active Directory server software and the client software that will be used.
+
+![Realm Discover](image-21.png)
+
+Now join the domain:
 
 ```
 sudo realm join corp.local -U Administrator
 ```
 
-This will prompt for DC admin password
-<br>
-![alt text](image-22.png)
+This will prompt for the Domain Administrator password.
+
+![Realm Join](image-22.png)
+
+During the join process, `realmd` may automatically install the required packages, including `adcli` and SSSD.
+
+A quick explanation of what happens behind the scenes:
+
+* `realmd` is responsible for discovering and managing the domain join process.
+* `adcli` communicates with Active Directory to create and manage the computer account.
+* `SSSD` handles domain identity lookup and authentication integration with Linux.
+* `NSS` and `PAM` allow Linux applications and login services to use domain identities.
+
+After joining the domain, make sure SSSD is enabled so that it starts automatically after a reboot.
+
+```
+sudo systemctl enable sssd
+sudo systemctl restart sssd
+```
+
+Check the service status:
+
+```
+systemctl status sssd
+```
+
+We should see `Active: active (running)` and `Loaded: enabled`.
+
+Now let's verify whether the domain join was successful.
+
+```
+realm list
+```
+
+We should see `corp.local` listed with:
+
+```
+configured: kerberos-member
+```
+
+Next, verify whether Linux can resolve a domain user:
+
+```
+id Administrator@corp.local
+```
+
+You should see the user's UID, GID and group memberships.
+
+We can also check the domain status through SSSD:
+
+```
+sssctl domain-status corp.local
+```
 
 <br>
-Done !!! we have now joined 2 client machines into Domain
+
+Done!!! We have now joined 2 client machines into the Domain.
+
 <br><br>
 
-Alternatively we can check in DC if both are joined sucessfully
+Alternatively, we can check from the DC if both machines have joined successfully.
 
-Open `Active Directory Users and Computers` Select `Computers`
+Open `Active Directory Users and Computers` and select `Computers`.
 
-![alt text](image-23.png)
+![Active Directory Computers](image-23.png)
 
-Here we can see both the computers are present
+Here we can see both the computers are present.
+
+<br>
+
+**One final step: Verify everything after a reboot.**
+
+Domain joining is not just about getting a successful message once. We also need to make sure the configuration survives a system restart.
+
+Restart the Ubuntu client:
+
+```
+sudo reboot
+```
+
+After logging in again, run:
+
+```
+systemctl is-enabled sssd
+systemctl is-active sssd
+realm list
+id Administrator@corp.local
+```
+
+Expected results:
+
+* SSSD should be `enabled`.
+* SSSD should be `active`.
+* `corp.local` should still appear as a configured domain.
+* Domain users should still be resolvable.
+
+If all these checks pass, our Ubuntu client is successfully joined to the domain and the configuration is persistent across reboots.
 
 ---
 
 ## Conclusion
 
-And that’s a wrap for Part 1!
+And that's a wrap for Part 1!
 
 At this stage we have successfully:
 
-* Installed Windows Server 2022
-* Promoted it to a Domain Controller
-* Created our corp.local forest
-* Joined two client machines to the domain
-    * Windows 11 Client
-    * Ubuntu Client
+* Installed Windows Server 2022.
+* Promoted it to a Domain Controller.
+* Created our `corp.local` forest.
+* Configured DNS for our Active Directory environment.
+* Joined two client machines to the domain:
+    * Windows 11 Client.
+    * Ubuntu Client.
+* Configured SSSD to start automatically on Ubuntu.
+* Verified domain user resolution and persistence after reboot.
 
-We now have a Domain Controller and two client machines successfully joined to the `corp.local` domain, forming the foundation of our Red Team practice environment.
+We now have a Domain Controller and two client machines successfully joined to the `corp.local` domain, forming the foundation for our Red Team practice environment.
 
-In `Part 2`, we’ll start making the lab more realistic by adding users, groups, and intentional misconfigurations, and begin exploring Active Directory enumeration and attack paths.
+In `Part 2`, we'll start making the lab more realistic by adding users, groups, and intentional misconfigurations, and begin exploring Active Directory enumeration and attack paths.
 
 Stay tuned. 🚀
 
 ---
-If you found this guide helpful or want to follow along with more Active Directory, Red Teaming, and homelab research, feel free to connect with me.
 
+If you found this guide helpful or want to follow along with more Active Directory, Red Teaming, and homelab research, feel free to connect with me.
