@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/tags/dns/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/how-dns-actually-works/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/linux/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/networking/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/networking-fundamentals/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/posts/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/system-internals/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/tags/active-directory/</loc>
     <lastmod>2026-03-11T23:47:00+05:30</lastmod>
   </url><url>
@@ -11,19 +38,10 @@
     <loc>http://localhost:1313/tags/homelab/</loc>
     <lastmod>2026-03-11T23:47:00+05:30</lastmod>
   </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2026-03-11T23:47:00+05:30</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/posts/</loc>
-    <lastmod>2026-03-11T23:47:00+05:30</lastmod>
-  </url><url>
     <loc>http://localhost:1313/tags/red-team-dairy/</loc>
     <lastmod>2026-03-11T23:47:00+05:30</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/red-teaming/</loc>
-    <lastmod>2026-03-11T23:47:00+05:30</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/tags/</loc>
     <lastmod>2026-03-11T23:47:00+05:30</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/windows-server/</loc>

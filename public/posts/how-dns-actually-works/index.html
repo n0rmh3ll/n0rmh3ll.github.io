@@ -5,9 +5,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="noindex, nofollow">
-<title>How Dns Actually Works | n0rmh3ll</title>
-<meta name="keywords" content="">
-<meta name="description" content="How Dns Actually Works - n0rmh3ll">
+<title>How DNS Actually Works: From Query to Resolution | n0rmh3ll</title>
+<meta name="keywords" content="DNS, Networking, Linux, System Internals, Networking Fundamentals">
+<meta name="description" content="Understanding how DNS works internally, from recursive resolvers and root servers to authoritative nameservers, caching and DNS troubleshooting.">
 <meta name="author" content="n0rmh3ll">
 <link rel="canonical" href="http://localhost:1313/posts/how-dns-actually-works/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.1ec4d76aea1cd223c988e2632315436b804aa33fd0410953d4db8b4208db5a38.css" integrity="sha256-HsTXauoc0iPJiOJjIxVDa4BKoz/QQQlT1NuLQgjbWjg=" rel="preload stylesheet" as="style">
@@ -68,21 +68,770 @@
   <header class="post-header">
     
     <h1 class="post-title entry-hint-parent">
-      How Dns Actually Works
-      <span class="entry-hint" title="Draft">
-        <svg xmlns="http://www.w3.org/2000/svg" height="35" viewBox="0 -960 960 960" fill="currentColor">
-          <path
-            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
-        </svg>
-      </span>
+      How DNS Actually Works: From Query to Resolution
     </h1>
-    <div class="post-meta"><span title='2026-12-06 01:28:58 +0530 IST'>December 6, 2026</span>&nbsp;·&nbsp;<span>n0rmh3ll</span>
+    <div class="post-description">
+      Understanding how DNS works internally, from recursive resolvers and root servers to authoritative nameservers, caching and DNS troubleshooting.
+    </div>
+    <div class="post-meta"><span title='2026-12-06 00:00:00 +0000 UTC'>December 6, 2026</span>&nbsp;·&nbsp;<span>n0rmh3ll</span>
 
 </div>
-  </header> 
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#introduction" aria-label="Introduction">Introduction</a></li>
+                <li>
+                    <a href="#what-exactly-is-dns" aria-label="What Exactly is DNS?">What Exactly is DNS?</a><ul>
+                        
+                <li>
+                    <a href="#why-do-we-need-dns" aria-label="Why Do We Need DNS?">Why Do We Need DNS?</a></li></ul>
+                </li>
+                <li>
+                    <a href="#understanding-the-dns-hierarchy" aria-label="Understanding the DNS Hierarchy">Understanding the DNS Hierarchy</a><ul>
+                        
+                <li>
+                    <a href="#1-root-dns-servers" aria-label="1. Root DNS Servers">1. Root DNS Servers</a></li>
+                <li>
+                    <a href="#2-top-level-domain-tld-servers" aria-label="2. Top-Level Domain (TLD) Servers">2. Top-Level Domain (TLD) Servers</a></li>
+                <li>
+                    <a href="#3-authoritative-dns-servers" aria-label="3. Authoritative DNS Servers">3. Authoritative DNS Servers</a></li>
+                <li>
+                    <a href="#dns-hierarchy-diagram" aria-label="DNS Hierarchy Diagram">DNS Hierarchy Diagram</a></li></ul>
+                </li>
+                <li>
+                    <a href="#what-happens-when-you-visit-a-website" aria-label="What Happens When You Visit a Website?">What Happens When You Visit a Website?</a><ul>
+                        
+                <li>
+                    <a href="#step-1-browser-dns-cache" aria-label="Step 1: Browser DNS Cache">Step 1: Browser DNS Cache</a></li>
+                <li>
+                    <a href="#step-2-operating-system-dns-cache" aria-label="Step 2: Operating System DNS Cache">Step 2: Operating System DNS Cache</a></li>
+                <li>
+                    <a href="#step-3-dns-resolver" aria-label="Step 3: DNS Resolver">Step 3: DNS Resolver</a></li>
+                <li>
+                    <a href="#step-4-root-dns-server" aria-label="Step 4: Root DNS Server">Step 4: Root DNS Server</a></li>
+                <li>
+                    <a href="#step-5-tld-dns-server" aria-label="Step 5: TLD DNS Server">Step 5: TLD DNS Server</a></li>
+                <li>
+                    <a href="#step-6-authoritative-dns-server" aria-label="Step 6: Authoritative DNS Server">Step 6: Authoritative DNS Server</a></li>
+                <li>
+                    <a href="#step-7-response-to-client" aria-label="Step 7: Response to Client">Step 7: Response to Client</a></li>
+                <li>
+                    <a href="#complete-dns-resolution-flow" aria-label="Complete DNS Resolution Flow">Complete DNS Resolution Flow</a></li></ul>
+                </li>
+                <li>
+                    <a href="#recursive-vs-iterative-dns-queries" aria-label="Recursive vs Iterative DNS Queries">Recursive vs Iterative DNS Queries</a><ul>
+                        
+                <li>
+                    <a href="#recursive-query" aria-label="Recursive Query">Recursive Query</a></li>
+                <li>
+                    <a href="#iterative-query" aria-label="Iterative Query">Iterative Query</a></li>
+                <li>
+                    <a href="#difference-between-recursive-and-iterative-queries" aria-label="Difference Between Recursive and Iterative Queries">Difference Between Recursive and Iterative Queries</a></li></ul>
+                </li>
+                <li>
+                    <a href="#understanding-dns-records" aria-label="Understanding DNS Records">Understanding DNS Records</a><ul>
+                        
+                <li>
+                    <a href="#a-record" aria-label="A Record">A Record</a></li>
+                <li>
+                    <a href="#aaaa-record" aria-label="AAAA Record">AAAA Record</a></li>
+                <li>
+                    <a href="#cname-record" aria-label="CNAME Record">CNAME Record</a></li>
+                <li>
+                    <a href="#mx-record" aria-label="MX Record">MX Record</a></li>
+                <li>
+                    <a href="#txt-record" aria-label="TXT Record">TXT Record</a></li>
+                <li>
+                    <a href="#srv-record" aria-label="SRV Record">SRV Record</a></li>
+                <li>
+                    <a href="#soa-record" aria-label="SOA Record">SOA Record</a></li></ul>
+                </li>
+                <li>
+                    <a href="#understanding-dns-caching-and-ttl" aria-label="Understanding DNS Caching and TTL">Understanding DNS Caching and TTL</a><ul>
+                        
+                <li>
+                    <a href="#why-does-ttl-matter" aria-label="Why Does TTL Matter?">Why Does TTL Matter?</a></li></ul>
+                </li>
+                <li>
+                    <a href="#lets-get-our-hands-dirty---dns-enumeration-using-linux" aria-label="Let&rsquo;s Get Our Hands Dirty - DNS Enumeration Using Linux">Let&rsquo;s Get Our Hands Dirty - DNS Enumeration Using Linux</a><ul>
+                        
+                <li>
+                    <a href="#1-basic-dns-lookup-using-dig" aria-label="1. Basic DNS Lookup Using dig">1. Basic DNS Lookup Using dig</a></li>
+                <li>
+                    <a href="#2-query-specific-dns-record-types" aria-label="2. Query Specific DNS Record Types">2. Query Specific DNS Record Types</a></li>
+                <li>
+                    <a href="#3-query-a-specific-dns-server" aria-label="3. Query a Specific DNS Server">3. Query a Specific DNS Server</a></li>
+                <li>
+                    <a href="#4-trace-the-complete-dns-resolution" aria-label="4. Trace the Complete DNS Resolution">4. Trace the Complete DNS Resolution</a></li>
+                <li>
+                    <a href="#5-using-nslookup" aria-label="5. Using nslookup">5. Using nslookup</a></li>
+                <li>
+                    <a href="#6-using-host" aria-label="6. Using host">6. Using host</a></li></ul>
+                </li>
+                <li>
+                    <a href="#capturing-dns-traffic-using-tcpdump" aria-label="Capturing DNS Traffic Using tcpdump">Capturing DNS Traffic Using tcpdump</a></li>
+                <li>
+                    <a href="#what-about-dns-over-https-and-dns-over-tls" aria-label="What About DNS over HTTPS and DNS over TLS?">What About DNS over HTTPS and DNS over TLS?</a><ul>
+                        
+                <li>
+                    <a href="#dns-over-tls-dot" aria-label="DNS over TLS (DoT)">DNS over TLS (DoT)</a></li>
+                <li>
+                    <a href="#dns-over-https-doh" aria-label="DNS over HTTPS (DoH)">DNS over HTTPS (DoH)</a></li>
+                <li>
+                    <a href="#dot-vs-doh" aria-label="DoT vs DoH">DoT vs DoH</a></li></ul>
+                </li>
+                <li>
+                    <a href="#dns-and-active-directory" aria-label="DNS and Active Directory">DNS and Active Directory</a></li>
+                <li>
+                    <a href="#conclusion" aria-label="Conclusion">Conclusion</a></li>
+                <li>
+                    <a href="#further-reading" aria-label="Further Reading">Further Reading</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><hr>
+<h2 id="introduction">Introduction<a hidden class="anchor" aria-hidden="true" href="#introduction">#</a></h2>
+<p>What&rsquo;s up folks!</p>
+<p>Have you ever wondered what actually happens when you type a website like <code>google.com</code> into your browser and press Enter?</p>
+<p>How does your computer know where that website is hosted? How does it find the server&rsquo;s IP address? And how does the entire process happen within milliseconds?</p>
+<p>Well, the answer is <strong>DNS (Domain Name System)</strong>.</p>
+<p>DNS is one of the most important components of the Internet. Almost every time we access a website, connect to an API, send an email, or communicate with a remote service, DNS is involved somewhere in the process.</p>
+<p>We generally interact with domain names like:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>google.com
+</span></span><span style="display:flex;"><span>github.com
+</span></span><span style="display:flex;"><span>microsoft.com
+</span></span></code></pre></div><p>But computers communicate with network addresses such as:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>142.250.183.14
+</span></span><span style="display:flex;"><span>140.82.112.3
+</span></span></code></pre></div><p>Remembering IP addresses for every website and service would be a nightmare. That&rsquo;s exactly the problem DNS solves.</p>
+<p>In simple words, DNS translates human-readable domain names into IP addresses that computers can use to communicate with each other.</p>
+<p>But there&rsquo;s a lot more happening behind the scenes than just translating a domain name into an IP address.</p>
+<p>In this post, we&rsquo;re going to understand how DNS works internally, what happens when we query a domain, how different DNS servers communicate with each other, and how we can inspect the entire process using Linux tools.</p>
+<p>Let&rsquo;s get our hands dirty!</p>
+<hr>
+<h2 id="what-exactly-is-dns">What Exactly is DNS?<a hidden class="anchor" aria-hidden="true" href="#what-exactly-is-dns">#</a></h2>
+<p>DNS stands for <strong>Domain Name System</strong>.</p>
+<p>It is a distributed and hierarchical naming system responsible for translating domain names into different types of DNS records, including IP addresses.</p>
+<p>For example, when we query:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>google.com
+</span></span></code></pre></div><p>DNS may return an IPv4 address through an <code>A</code> record or an IPv6 address through an <code>AAAA</code> record.</p>
+<p>But DNS is not limited to IP address resolution.</p>
+<p>It also stores information about:</p>
+<ul>
+<li>Mail servers using <code>MX</code> records.</li>
+<li>Name servers using <code>NS</code> records.</li>
+<li>Domain aliases using <code>CNAME</code> records.</li>
+<li>Text-based information using <code>TXT</code> records.</li>
+<li>Service discovery using <code>SRV</code> records.</li>
+<li>Reverse IP-to-name lookups using <code>PTR</code> records.</li>
+</ul>
+<p>We&rsquo;ll look at these records in a bit.</p>
+<h3 id="why-do-we-need-dns">Why Do We Need DNS?<a hidden class="anchor" aria-hidden="true" href="#why-do-we-need-dns">#</a></h3>
+<p>Imagine there was no DNS.</p>
+<p>Every time you wanted to visit a website, you would need to remember its IP address.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://142.250.183.14
+</span></span></code></pre></div><p>Instead of:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://google.com
+</span></span></code></pre></div><p>And this becomes even more complicated when websites use multiple servers, load balancers, CDNs and dynamically changing IP addresses.</p>
+<p>DNS provides a centralized naming system that allows us to use domain names instead of remembering individual IP addresses.</p>
+<hr>
+<h2 id="understanding-the-dns-hierarchy">Understanding the DNS Hierarchy<a hidden class="anchor" aria-hidden="true" href="#understanding-the-dns-hierarchy">#</a></h2>
+<p>Before understanding how a DNS query works, we need to understand how DNS servers are organized.</p>
+<p>DNS follows a hierarchical structure.</p>
+<p>At the top, we have Root DNS Servers, followed by Top-Level Domain (TLD) servers and Authoritative DNS Servers.</p>
+<p>Let&rsquo;s break them down.</p>
+<h3 id="1-root-dns-servers">1. Root DNS Servers<a hidden class="anchor" aria-hidden="true" href="#1-root-dns-servers">#</a></h3>
+<p>Root DNS servers sit at the top of the DNS hierarchy.</p>
+<p>Their primary responsibility is to direct DNS resolvers towards the appropriate TLD nameservers.</p>
+<p>For example, if we query:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>google.com
+</span></span></code></pre></div><p>The root server doesn&rsquo;t normally provide the IP address of <code>google.com</code>.</p>
+<p>Instead, it tells the resolver where to find the nameservers responsible for the <code>.com</code> domain.</p>
+<p>There are 13 named root server identities, from <code>A</code> through <code>M</code>, operated by different organizations. However, these identities are served by many instances distributed globally using Anycast.</p>
+<p>So don&rsquo;t confuse 13 named root server identities with only 13 physical machines.</p>
+<h3 id="2-top-level-domain-tld-servers">2. Top-Level Domain (TLD) Servers<a hidden class="anchor" aria-hidden="true" href="#2-top-level-domain-tld-servers">#</a></h3>
+<p>The next level is the TLD nameserver.</p>
+<p>A TLD is the last part of a domain name.</p>
+<p>Some examples:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Domain</th>
+					<th>TLD</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>google.com</td>
+					<td><code>.com</code></td>
+			</tr>
+			<tr>
+					<td>microsoft.com</td>
+					<td><code>.com</code></td>
+			</tr>
+			<tr>
+					<td>example.org</td>
+					<td><code>.org</code></td>
+			</tr>
+			<tr>
+					<td>example.net</td>
+					<td><code>.net</code></td>
+			</tr>
+			<tr>
+					<td>google.in</td>
+					<td><code>.in</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>When the resolver contacts a root server for <code>google.com</code>, the root server directs it towards the <code>.com</code> TLD nameservers.</p>
+<p>The TLD nameserver then provides information about the authoritative nameservers responsible for <code>google.com</code>.</p>
+<h3 id="3-authoritative-dns-servers">3. Authoritative DNS Servers<a hidden class="anchor" aria-hidden="true" href="#3-authoritative-dns-servers">#</a></h3>
+<p>Now we reach the most important part.</p>
+<p>Authoritative DNS servers contain the actual DNS records for a domain.</p>
+<p>For example, the authoritative nameservers for a domain may contain records such as:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>google.com       A       &lt;IPv4 address&gt;
+</span></span><span style="display:flex;"><span>google.com       AAAA    &lt;IPv6 address&gt;
+</span></span><span style="display:flex;"><span>mail.google.com  MX      &lt;mail server&gt;
+</span></span><span style="display:flex;"><span>www.google.com   CNAME   &lt;canonical name&gt;
+</span></span></code></pre></div><p>The authoritative server provides the final answer to the resolver for the records it manages.</p>
+<p>It is called authoritative because it provides answers from the DNS zone data it is responsible for.</p>
+<h3 id="dns-hierarchy-diagram">DNS Hierarchy Diagram<a hidden class="anchor" aria-hidden="true" href="#dns-hierarchy-diagram">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>                 Root DNS Servers
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        v
+</span></span><span style="display:flex;"><span>                 TLD DNS Servers
+</span></span><span style="display:flex;"><span>                     (.com)
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        v
+</span></span><span style="display:flex;"><span>               Authoritative DNS
+</span></span><span style="display:flex;"><span>                  (google.com)
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        v
+</span></span><span style="display:flex;"><span>                  DNS Records
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        |
+</span></span><span style="display:flex;"><span>                        v
+</span></span><span style="display:flex;"><span>                 IP Address
+</span></span></code></pre></div><p>Now that we understand the hierarchy, let&rsquo;s see how all these components work together.</p>
+<hr>
+<h2 id="what-happens-when-you-visit-a-website">What Happens When You Visit a Website?<a hidden class="anchor" aria-hidden="true" href="#what-happens-when-you-visit-a-website">#</a></h2>
+<p>This is where things get interesting.</p>
+<p>Let&rsquo;s assume we open our browser and visit:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>https://example.com
+</span></span></code></pre></div><p>Before the browser can establish a connection to the web server, it needs to resolve the domain name.</p>
+<p>The DNS resolution process generally looks like this:</p>
+<h3 id="step-1-browser-dns-cache">Step 1: Browser DNS Cache<a hidden class="anchor" aria-hidden="true" href="#step-1-browser-dns-cache">#</a></h3>
+<p>The browser may already have the DNS result cached from an earlier visit.</p>
+<p>If the required record is available and still valid, the browser may reuse it instead of performing another DNS lookup.</p>
+<h3 id="step-2-operating-system-dns-cache">Step 2: Operating System DNS Cache<a hidden class="anchor" aria-hidden="true" href="#step-2-operating-system-dns-cache">#</a></h3>
+<p>If the browser doesn&rsquo;t have a usable result, the request may be handled by the operating system&rsquo;s DNS resolver.</p>
+<p>Depending on the operating system and configuration, it may check a local DNS cache or forward the query to a configured resolver.</p>
+<p>On Linux systems using <code>systemd-resolved</code>, DNS caching and resolution can be handled by the <code>systemd-resolved</code> service.</p>
+<h3 id="step-3-dns-resolver">Step 3: DNS Resolver<a hidden class="anchor" aria-hidden="true" href="#step-3-dns-resolver">#</a></h3>
+<p>If the answer is not available locally, the query is sent to a configured DNS resolver.</p>
+<p>This is commonly a recursive resolver provided by:</p>
+<ul>
+<li>Your Internet Service Provider.</li>
+<li>Your organization.</li>
+<li>A public DNS provider.</li>
+<li>A locally configured DNS server.</li>
+</ul>
+<p>The recursive resolver is responsible for obtaining the answer on behalf of the client.</p>
+<h3 id="step-4-root-dns-server">Step 4: Root DNS Server<a hidden class="anchor" aria-hidden="true" href="#step-4-root-dns-server">#</a></h3>
+<p>If the recursive resolver doesn&rsquo;t already have the answer cached, it begins the resolution process.</p>
+<p>It first queries a Root DNS Server.</p>
+<p>The root server responds with a referral containing information about the relevant TLD nameservers.</p>
+<h3 id="step-5-tld-dns-server">Step 5: TLD DNS Server<a hidden class="anchor" aria-hidden="true" href="#step-5-tld-dns-server">#</a></h3>
+<p>The resolver then queries the TLD nameserver.</p>
+<p>For <code>example.com</code>, it contacts a <code>.com</code> nameserver.</p>
+<p>The TLD server responds with information about the authoritative nameservers for <code>example.com</code>.</p>
+<h3 id="step-6-authoritative-dns-server">Step 6: Authoritative DNS Server<a hidden class="anchor" aria-hidden="true" href="#step-6-authoritative-dns-server">#</a></h3>
+<p>Now the resolver contacts the authoritative nameserver.</p>
+<p>This server contains the DNS records for the requested domain.</p>
+<p>It returns the requested record, such as an <code>A</code> record containing the IPv4 address.</p>
+<h3 id="step-7-response-to-client">Step 7: Response to Client<a hidden class="anchor" aria-hidden="true" href="#step-7-response-to-client">#</a></h3>
+<p>The recursive resolver sends the final answer back to the client.</p>
+<p>It may also cache the result according to the record&rsquo;s TTL.</p>
+<p>Finally, the browser can use the resolved address to establish a connection to the destination server.</p>
+<h3 id="complete-dns-resolution-flow">Complete DNS Resolution Flow<a hidden class="anchor" aria-hidden="true" href="#complete-dns-resolution-flow">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>        User Opens example.com
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>           Browser DNS Cache
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>           OS DNS Resolver
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>          Recursive Resolver
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>             Root Server
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>              TLD Server
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>        Authoritative Server
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>             DNS Answer
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>          Recursive Resolver
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>             Client Browser
+</span></span><span style="display:flex;"><span>                  |
+</span></span><span style="display:flex;"><span>                  v
+</span></span><span style="display:flex;"><span>          Connect to Web Server
+</span></span></code></pre></div><p>One important thing to remember: this is the general cold-cache resolution flow. If the resolver already has the answer cached, it can return it without contacting the root, TLD and authoritative servers again.</p>
+<hr>
+<h2 id="recursive-vs-iterative-dns-queries">Recursive vs Iterative DNS Queries<a hidden class="anchor" aria-hidden="true" href="#recursive-vs-iterative-dns-queries">#</a></h2>
+<p>These two terms are very important when understanding DNS.</p>
+<p>Although they sound similar, they describe different query behaviours.</p>
+<h3 id="recursive-query">Recursive Query<a hidden class="anchor" aria-hidden="true" href="#recursive-query">#</a></h3>
+<p>In a recursive query, the client expects the DNS resolver to return a final answer or an error.</p>
+<p>The client doesn&rsquo;t want to contact multiple DNS servers itself.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Your Machine → Recursive Resolver
+</span></span></code></pre></div><p>The recursive resolver takes responsibility for finding the answer.</p>
+<p>It may contact root, TLD and authoritative servers on behalf of the client.</p>
+<h3 id="iterative-query">Iterative Query<a hidden class="anchor" aria-hidden="true" href="#iterative-query">#</a></h3>
+<p>In an iterative query, the DNS server can return the best information it currently has.</p>
+<p>If it doesn&rsquo;t have the final answer, it may provide a referral to another DNS server.</p>
+<p>The resolver then contacts that server and continues the resolution process.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Resolver → Root Server
+</span></span><span style="display:flex;"><span>Resolver → TLD Server
+</span></span><span style="display:flex;"><span>Resolver → Authoritative Server
+</span></span></code></pre></div><p>Each server provides either an answer or information about where to continue.</p>
+<h3 id="difference-between-recursive-and-iterative-queries">Difference Between Recursive and Iterative Queries<a hidden class="anchor" aria-hidden="true" href="#difference-between-recursive-and-iterative-queries">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th>Feature</th>
+					<th>Recursive</th>
+					<th>Iterative</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Client expects final answer</td>
+					<td>Yes</td>
+					<td>Not necessarily</td>
+			</tr>
+			<tr>
+					<td>Server performs further resolution</td>
+					<td>Yes, for recursive service</td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>May return referrals</td>
+					<td>Not normally to a recursive client</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>Common usage</td>
+					<td>Client to recursive resolver</td>
+					<td>Resolver to DNS hierarchy</td>
+			</tr>
+	</tbody>
+</table>
+<p>In a typical DNS setup, your machine sends a recursive query to its configured resolver, while that resolver performs iterative queries against the DNS hierarchy.</p>
+<hr>
+<h2 id="understanding-dns-records">Understanding DNS Records<a hidden class="anchor" aria-hidden="true" href="#understanding-dns-records">#</a></h2>
+<p>Now let&rsquo;s look at the different types of DNS records.</p>
+<p>DNS doesn&rsquo;t just store IP addresses. It supports multiple record types, each serving a different purpose.</p>
+<p>Here are some commonly used DNS records.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Record</th>
+					<th>Purpose</th>
+					<th>Example</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>A</td>
+					<td>Maps a domain to an IPv4 address</td>
+					<td><code>example.com → 93.184.216.34</code></td>
+			</tr>
+			<tr>
+					<td>AAAA</td>
+					<td>Maps a domain to an IPv6 address</td>
+					<td><code>example.com → IPv6 address</code></td>
+			</tr>
+			<tr>
+					<td>CNAME</td>
+					<td>Creates an alias for another domain name</td>
+					<td><code>www.example.com → example.com</code></td>
+			</tr>
+			<tr>
+					<td>MX</td>
+					<td>Specifies mail servers</td>
+					<td><code>example.com → mail server</code></td>
+			</tr>
+			<tr>
+					<td>NS</td>
+					<td>Specifies authoritative nameservers</td>
+					<td><code>example.com → ns1.example.net</code></td>
+			</tr>
+			<tr>
+					<td>TXT</td>
+					<td>Stores text-based information</td>
+					<td>SPF, verification records</td>
+			</tr>
+			<tr>
+					<td>PTR</td>
+					<td>Maps an IP address to a hostname</td>
+					<td>Reverse DNS lookup</td>
+			</tr>
+			<tr>
+					<td>SRV</td>
+					<td>Specifies the location of a service</td>
+					<td>LDAP, Kerberos</td>
+			</tr>
+			<tr>
+					<td>SOA</td>
+					<td>Contains administrative information about a DNS zone</td>
+					<td>Primary nameserver and serial number</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="a-record">A Record<a hidden class="anchor" aria-hidden="true" href="#a-record">#</a></h3>
+<p>An A record maps a hostname to an IPv4 address.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>example.com    A    93.184.216.34
+</span></span></code></pre></div><h3 id="aaaa-record">AAAA Record<a hidden class="anchor" aria-hidden="true" href="#aaaa-record">#</a></h3>
+<p>An AAAA record performs the same function as an A record, but for IPv6 addresses.</p>
+<h3 id="cname-record">CNAME Record<a hidden class="anchor" aria-hidden="true" href="#cname-record">#</a></h3>
+<p>A CNAME record creates an alias pointing to another canonical domain name.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>www.example.com    CNAME    example.com
+</span></span></code></pre></div><p>This means <code>www.example.com</code> is an alias of <code>example.com</code>.</p>
+<p>A CNAME record points to another name, not directly to an IP address.</p>
+<h3 id="mx-record">MX Record<a hidden class="anchor" aria-hidden="true" href="#mx-record">#</a></h3>
+<p>An MX record specifies which mail servers are responsible for receiving email for a domain.</p>
+<p>Example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>example.com    MX    mail.example.com
+</span></span></code></pre></div><h3 id="txt-record">TXT Record<a hidden class="anchor" aria-hidden="true" href="#txt-record">#</a></h3>
+<p>TXT records are commonly used to store text-based information.</p>
+<p>They are frequently used for:</p>
+<ul>
+<li>SPF records.</li>
+<li>DKIM configuration.</li>
+<li>Domain ownership verification.</li>
+<li>DMARC-related configuration.</li>
+</ul>
+<h3 id="srv-record">SRV Record<a hidden class="anchor" aria-hidden="true" href="#srv-record">#</a></h3>
+<p>This one is particularly interesting, especially when working with Active Directory.</p>
+<p>SRV records are used to locate services within a domain.</p>
+<p>For example, Active Directory uses SRV records to help clients discover Domain Controllers and services such as LDAP and Kerberos.</p>
+<p>Some examples:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_ldap._tcp.dc._msdcs.corp.local
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_kerberos._tcp.corp.local
+</span></span></code></pre></div><p>These records help domain clients locate the appropriate services without manually specifying the server address.</p>
+<h3 id="soa-record">SOA Record<a hidden class="anchor" aria-hidden="true" href="#soa-record">#</a></h3>
+<p>The Start of Authority record contains important information about a DNS zone.</p>
+<p>It includes information such as:</p>
+<ul>
+<li>Primary authoritative nameserver.</li>
+<li>Responsible party&rsquo;s email address in DNS format.</li>
+<li>Zone serial number.</li>
+<li>Refresh and retry intervals.</li>
+<li>Expiration interval.</li>
+<li>Negative caching TTL information.</li>
+</ul>
+<hr>
+<h2 id="understanding-dns-caching-and-ttl">Understanding DNS Caching and TTL<a hidden class="anchor" aria-hidden="true" href="#understanding-dns-caching-and-ttl">#</a></h2>
+<p>Now let&rsquo;s talk about something that makes DNS much faster.</p>
+<p><strong>DNS Caching</strong>.</p>
+<p>Imagine every time you visited a website, your DNS resolver had to contact the Root Server, TLD Server and Authoritative Server again.</p>
+<p>That would create unnecessary network traffic and increase resolution time.</p>
+<p>To avoid this, DNS uses caching.</p>
+<p>When a resolver receives a DNS answer, it can store that answer temporarily and reuse it for subsequent queries.</p>
+<p>But how long should it keep the result?</p>
+<p>That&rsquo;s where <strong>TTL (Time To Live)</strong> comes in.</p>
+<p>TTL specifies how long a DNS record can be cached before it needs to be refreshed.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>example.com    300    IN    A    93.184.216.34
+</span></span></code></pre></div><p>Here:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>300 = TTL in seconds
+</span></span></code></pre></div><p>This means the record can be cached for 300 seconds, or 5 minutes.</p>
+<p>Once the TTL expires, the resolver needs to obtain a fresh answer before treating the cached record as valid.</p>
+<h3 id="why-does-ttl-matter">Why Does TTL Matter?<a hidden class="anchor" aria-hidden="true" href="#why-does-ttl-matter">#</a></h3>
+<p>Let&rsquo;s say a website changes its server IP address.</p>
+<p>If the previous DNS record had a TTL of 3600 seconds, some recursive resolvers may continue using the old cached address until the remaining TTL expires.</p>
+<p>This is why DNS changes don&rsquo;t always appear immediately everywhere.</p>
+<p>Also remember that different DNS resolvers may have different cache states.</p>
+<p>A DNS record can be updated on the authoritative server while some recursive resolvers are still serving an older cached answer.</p>
+<hr>
+<h2 id="lets-get-our-hands-dirty---dns-enumeration-using-linux">Let&rsquo;s Get Our Hands Dirty - DNS Enumeration Using Linux<a hidden class="anchor" aria-hidden="true" href="#lets-get-our-hands-dirty---dns-enumeration-using-linux">#</a></h2>
+<p>Enough theory. Let&rsquo;s actually interact with DNS.</p>
+<p>We&rsquo;ll use some commonly available Linux tools to query DNS records and understand how resolution works.</p>
+<p>For this demonstration, I&rsquo;ll be using:</p>
+<ul>
+<li><code>dig</code></li>
+<li><code>nslookup</code></li>
+<li><code>host</code></li>
+<li><code>tcpdump</code></li>
+</ul>
+<p>You can install the required tools using:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo apt update
+</span></span><span style="display:flex;"><span>sudo apt install dnsutils tcpdump
+</span></span></code></pre></div><p>On Ubuntu, the <code>dnsutils</code> package provides tools such as <code>dig</code> and <code>nslookup</code>.</p>
+<h3 id="1-basic-dns-lookup-using-dig">1. Basic DNS Lookup Using dig<a hidden class="anchor" aria-hidden="true" href="#1-basic-dns-lookup-using-dig">#</a></h3>
+<p>Let&rsquo;s start with a simple query.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com
+</span></span></code></pre></div><p>This command performs a DNS query and displays the response.</p>
+<p>You will see several sections in the output.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>; &lt;&lt;&gt;&gt; DiG &lt;&lt;&gt;&gt; example.com
+</span></span><span style="display:flex;"><span>;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR
+</span></span><span style="display:flex;"><span>;; QUESTION SECTION:
+</span></span><span style="display:flex;"><span>;example.com.                  IN      A
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>;; ANSWER SECTION:
+</span></span><span style="display:flex;"><span>example.com.       300    IN      A       93.184.216.34
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>;; Query time: 25 msec
+</span></span><span style="display:flex;"><span>;; SERVER: 127.0.0.53#53
+</span></span></code></pre></div><p>The actual IP address, TTL and query time may differ depending on the DNS response and resolver.</p>
+<p>Let&rsquo;s understand some important fields.</p>
+<ul>
+<li><code>status: NOERROR</code> means the DNS query completed successfully.</li>
+<li><code>QUESTION SECTION</code> shows what we requested.</li>
+<li><code>ANSWER SECTION</code> contains the returned DNS records.</li>
+<li><code>Query time</code> indicates how long the query took.</li>
+<li><code>SERVER</code> tells us which DNS server answered our query.</li>
+</ul>
+<p>One interesting thing here is:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>SERVER: 127.0.0.53#53
+</span></span></code></pre></div><p>Why is it showing <code>127.0.0.53</code> instead of our actual DNS server?</p>
+<p>On many Ubuntu installations, this is the local DNS stub address provided by <code>systemd-resolved</code>.</p>
+<p>Your applications send DNS queries to this local resolver, which forwards them to the configured DNS server.</p>
+<h3 id="2-query-specific-dns-record-types">2. Query Specific DNS Record Types<a hidden class="anchor" aria-hidden="true" href="#2-query-specific-dns-record-types">#</a></h3>
+<p>We can also request specific DNS record types using <code>dig</code>.</p>
+<p><strong>A Record:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com A
+</span></span></code></pre></div><p><strong>AAAA Record:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com AAAA
+</span></span></code></pre></div><p><strong>MX Record:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com MX
+</span></span></code></pre></div><p><strong>NS Record:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com NS
+</span></span></code></pre></div><p><strong>TXT Record:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com TXT
+</span></span></code></pre></div><p><strong>SOA Record:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com SOA
+</span></span></code></pre></div><p>This is useful when troubleshooting DNS configurations or understanding how a domain is configured.</p>
+<h3 id="3-query-a-specific-dns-server">3. Query a Specific DNS Server<a hidden class="anchor" aria-hidden="true" href="#3-query-a-specific-dns-server">#</a></h3>
+<p>By default, <code>dig</code> uses the DNS resolver configured on your system.</p>
+<p>But what if we want to query a specific DNS server?</p>
+<p>We can use the <code>@</code> operator.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig @8.8.8.8 example.com
+</span></span></code></pre></div><p>Here, we are explicitly asking Google&rsquo;s public DNS resolver to resolve <code>example.com</code>.</p>
+<p>Similarly:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig @1.1.1.1 example.com
+</span></span></code></pre></div><p>This sends the query to Cloudflare&rsquo;s public DNS resolver.</p>
+<p>This is particularly useful when troubleshooting DNS problems because we can compare responses from different resolvers.</p>
+<h3 id="4-trace-the-complete-dns-resolution">4. Trace the Complete DNS Resolution<a hidden class="anchor" aria-hidden="true" href="#4-trace-the-complete-dns-resolution">#</a></h3>
+<p>Now this is one of my favourite commands.</p>
+<p>What if we want to see how a DNS query travels through the DNS hierarchy?</p>
+<p>We can use:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig +trace example.com
+</span></span></code></pre></div><p>This performs an iterative trace starting from the root servers and follows referrals towards the authoritative nameservers.</p>
+<p>You should see output showing information about:</p>
+<ul>
+<li>Root DNS servers.</li>
+<li><code>.com</code> TLD nameservers.</li>
+<li>Authoritative nameservers.</li>
+<li>Final DNS response.</li>
+</ul>
+<p>This is a great way to understand the DNS resolution process practically.</p>
+<p><strong>Note:</strong> <code>dig +trace</code> performs its own iterative queries. It does not simply display the internal cache or query history of your configured recursive resolver.</p>
+<h3 id="5-using-nslookup">5. Using nslookup<a hidden class="anchor" aria-hidden="true" href="#5-using-nslookup">#</a></h3>
+<p>Another commonly used DNS troubleshooting tool is <code>nslookup</code>.</p>
+<p>Basic lookup:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nslookup example.com
+</span></span></code></pre></div><p>Query a specific record:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nslookup -type<span style="color:#f92672">=</span>MX example.com
+</span></span></code></pre></div><p>Query a specific DNS server:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nslookup example.com 8.8.8.8
+</span></span></code></pre></div><p>You can also use it to verify internal DNS records in an Active Directory environment.</p>
+<p>For example:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nslookup -type<span style="color:#f92672">=</span>SRV _ldap._tcp.dc._msdcs.corp.local
+</span></span></code></pre></div><h3 id="6-using-host">6. Using host<a hidden class="anchor" aria-hidden="true" href="#6-using-host">#</a></h3>
+<p>The <code>host</code> command is another simple tool for DNS queries.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>host example.com
+</span></span></code></pre></div><p>Query MX records:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>host -t MX example.com
+</span></span></code></pre></div><p>Query NS records:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>host -t NS example.com
+</span></span></code></pre></div><p>It provides a compact output, which makes it useful for quick DNS checks.</p>
+<hr>
+<h2 id="capturing-dns-traffic-using-tcpdump">Capturing DNS Traffic Using tcpdump<a hidden class="anchor" aria-hidden="true" href="#capturing-dns-traffic-using-tcpdump">#</a></h2>
+<p>Now let&rsquo;s go one step further.</p>
+<p>Instead of only looking at DNS responses, what if we want to inspect the actual network packets?</p>
+<p>We can use <code>tcpdump</code>.</p>
+<p>DNS commonly uses UDP port <code>53</code> for regular queries and responses. TCP port <code>53</code> is also used, including for some larger responses and zone transfers.</p>
+<p>Let&rsquo;s capture DNS traffic.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tcpdump -i any port <span style="color:#ae81ff">53</span>
+</span></span></code></pre></div><p>Now open another terminal and run:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig example.com
+</span></span></code></pre></div><p>You should start seeing DNS packets in the <code>tcpdump</code> output.</p>
+<p>For a more readable output:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tcpdump -i any -n -vv port <span style="color:#ae81ff">53</span>
+</span></span></code></pre></div><p>Let&rsquo;s understand the options:</p>
+<ul>
+<li><code>-i any</code> captures traffic from available interfaces.</li>
+<li><code>-n</code> prevents hostname and service-name resolution.</li>
+<li><code>-vv</code> provides more detailed packet information.</li>
+<li><code>port 53</code> filters DNS traffic.</li>
+</ul>
+<p>You can also save the captured packets into a file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo tcpdump -i any -n port <span style="color:#ae81ff">53</span> -w dns-capture.pcap
+</span></span></code></pre></div><p>Now open the file using Wireshark:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wireshark dns-capture.pcap
+</span></span></code></pre></div><p>In Wireshark, use the following display filter:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>dns
+</span></span></code></pre></div><p>This will help you inspect DNS queries, responses, record types and other information at the packet level.</p>
+<hr>
+<h2 id="what-about-dns-over-https-and-dns-over-tls">What About DNS over HTTPS and DNS over TLS?<a hidden class="anchor" aria-hidden="true" href="#what-about-dns-over-https-and-dns-over-tls">#</a></h2>
+<p>Until now, we&rsquo;ve mostly discussed traditional DNS queries.</p>
+<p>Traditional DNS commonly uses UDP or TCP port <code>53</code>.</p>
+<p>But there&rsquo;s another important topic worth understanding: encrypted DNS.</p>
+<p>When using traditional DNS, queries are generally visible to devices and network infrastructure that can observe the traffic.</p>
+<p>To improve DNS query privacy, two commonly used technologies are:</p>
+<h3 id="dns-over-tls-dot">DNS over TLS (DoT)<a hidden class="anchor" aria-hidden="true" href="#dns-over-tls-dot">#</a></h3>
+<p>DNS over TLS encrypts DNS traffic using TLS.</p>
+<p>It commonly operates over:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TCP Port 853
+</span></span></code></pre></div><p>Instead of sending DNS queries as traditional unencrypted DNS messages, the client establishes an encrypted TLS connection with the resolver.</p>
+<h3 id="dns-over-https-doh">DNS over HTTPS (DoH)<a hidden class="anchor" aria-hidden="true" href="#dns-over-https-doh">#</a></h3>
+<p>DNS over HTTPS sends DNS queries through HTTPS connections.</p>
+<p>It commonly uses:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>TCP Port 443
+</span></span></code></pre></div><p>DNS messages are exchanged using HTTPS, making them part of encrypted web traffic.</p>
+<h3 id="dot-vs-doh">DoT vs DoH<a hidden class="anchor" aria-hidden="true" href="#dot-vs-doh">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th>Feature</th>
+					<th>DNS over TLS</th>
+					<th>DNS over HTTPS</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Full Form</td>
+					<td>DNS over TLS</td>
+					<td>DNS over HTTPS</td>
+			</tr>
+			<tr>
+					<td>Common Port</td>
+					<td>853</td>
+					<td>443</td>
+			</tr>
+			<tr>
+					<td>Encryption</td>
+					<td>TLS</td>
+					<td>TLS through HTTPS</td>
+			</tr>
+			<tr>
+					<td>Transport</td>
+					<td>TCP</td>
+					<td>HTTP over TCP or QUIC</td>
+			</tr>
+			<tr>
+					<td>Main Purpose</td>
+					<td>Encrypt DNS queries</td>
+					<td>Encrypt DNS queries</td>
+			</tr>
+	</tbody>
+</table>
+<p>Both technologies help protect DNS queries from being read by observers along the network path.</p>
+<p>However, encrypted DNS does not automatically make browsing anonymous or prevent all forms of tracking.</p>
+<hr>
+<h2 id="dns-and-active-directory">DNS and Active Directory<a hidden class="anchor" aria-hidden="true" href="#dns-and-active-directory">#</a></h2>
+<p>Since we&rsquo;ve already built an Active Directory homelab, let&rsquo;s connect this topic with something practical.</p>
+<p>DNS is extremely important in Active Directory environments.</p>
+<p>Without correctly configured DNS, domain clients may fail to locate Domain Controllers and other domain services.</p>
+<p>For example, when a Windows or Linux client tries to join:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>corp.local
+</span></span></code></pre></div><p>It needs to discover the Domain Controller.</p>
+<p>Active Directory uses DNS SRV records to advertise services such as LDAP and Kerberos.</p>
+<p>Some examples:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_ldap._tcp.dc._msdcs.corp.local
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>_kerberos._tcp.corp.local
+</span></span></code></pre></div><p>We can query these records using:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nslookup -type<span style="color:#f92672">=</span>SRV _ldap._tcp.dc._msdcs.corp.local
+</span></span></code></pre></div><p>Or:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dig SRV _ldap._tcp.dc._msdcs.corp.local
+</span></span></code></pre></div><p>The response contains information about the servers providing the requested service.</p>
+<p>This is one of the reasons why configuring the Domain Controller as the DNS server for domain clients is so important.</p>
+<p>If the client uses an unrelated public DNS resolver, it may not be able to discover the internal AD records.</p>
+<p>For example, Google&rsquo;s public DNS server doesn&rsquo;t know the private DNS records for our internal <code>corp.local</code> domain.</p>
+<p>That&rsquo;s why our Windows and Ubuntu clients must use the internal DNS server configured for the lab.</p>
+<hr>
+<h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
+<p>And that&rsquo;s a wrap!</p>
+<p>Today, we explored how DNS works internally and how a simple domain lookup involves multiple components working together.</p>
+<p>At this stage, we have covered:</p>
+<ul>
+<li>What DNS is and why we need it.</li>
+<li>The DNS hierarchy and different types of DNS servers.</li>
+<li>How recursive and iterative queries work.</li>
+<li>What happens when we open a website.</li>
+<li>Different DNS record types.</li>
+<li>DNS caching and TTL.</li>
+<li>How to perform DNS queries using <code>dig</code>, <code>nslookup</code> and <code>host</code>.</li>
+<li>How to trace DNS resolution using <code>dig +trace</code>.</li>
+<li>How to capture DNS packets using <code>tcpdump</code> and Wireshark.</li>
+<li>The difference between DNS over TLS and DNS over HTTPS.</li>
+<li>Why DNS is important in Active Directory environments.</li>
+</ul>
+<p>The important thing to remember is that DNS is much more than just converting domain names into IP addresses. It is a distributed system that plays a major role in how modern networks and applications communicate.</p>
+<p>Once you understand how DNS works internally, troubleshooting network issues becomes much easier.</p>
+<p>In the next post, we&rsquo;ll explore another important networking concept: <strong>Understanding TCP - What Actually Happens Behind a Connection?</strong></p>
+<p>Stay tuned. 🚀</p>
+<hr>
+<h2 id="further-reading">Further Reading<a hidden class="anchor" aria-hidden="true" href="#further-reading">#</a></h2>
+<p>Here are some useful resources if you want to explore DNS in more detail:</p>
+<ol>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc1034">RFC 1034 - Domain Names: Concepts and Facilities</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc1035">RFC 1035 - Domain Names: Implementation and Specification</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8484">RFC 8484 - DNS Queries over HTTPS</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7858">RFC 7858 - DNS over TLS</a></li>
+<li><a href="https://developers.google.com/speed/public-dns">Google Public DNS Documentation</a></li>
+<li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/">Cloudflare Learning - What is DNS?</a></li>
+</ol>
+<p>Until next time, Keep Hacking!! 🚀</p>
+
+
+  </div>
 
   <footer class="post-footer">
     <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/dns/">DNS</a></li>
+      <li><a href="http://localhost:1313/tags/networking/">Networking</a></li>
+      <li><a href="http://localhost:1313/tags/linux/">Linux</a></li>
+      <li><a href="http://localhost:1313/tags/system-internals/">System Internals</a></li>
+      <li><a href="http://localhost:1313/tags/networking-fundamentals/">Networking Fundamentals</a></li>
     </ul>
   </footer>
 </article>
