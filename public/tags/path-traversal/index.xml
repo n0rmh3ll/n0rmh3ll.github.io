@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Path Traversal on n0rmh3ll</title>
+    <link>http://localhost:1313/tags/path-traversal/</link>
+    <description>Recent content in Path Traversal on n0rmh3ll</description>
+    <generator>Hugo -- 0.170.1</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 22 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/path-traversal/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Proxmox Terraform Provider – Path traversal permits arbitrary remote file write</title>
+      <link>http://localhost:1313/advisories/proxmox-terraform-path-traversal/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/proxmox-terraform-path-traversal/</guid>
+      <description>source_raw.file_name and source_file.file_name are joined into a remote path without containment checks. Dots-dot segments escape the datastore directory in both the stream and SFTP upload paths.</description>
+    </item>
+  </channel>
+</rss>

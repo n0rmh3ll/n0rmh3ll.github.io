@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Command Injection on n0rmh3ll</title>
+    <link>http://localhost:1313/tags/command-injection/</link>
+    <description>Recent content in Command Injection on n0rmh3ll</description>
+    <generator>Hugo -- 0.170.1</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/command-injection/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo Helm – New-chart lint bypass and Bash arithmetic injection in fold-changes.sh</title>
+      <link>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</guid>
+      <description>A new chart skipped change-fragment validation. After merge, Bash arithmetic evaluated attacker-controlled fragment values in the release fold job, immediately before the release App token was minted.</description>
+    </item>
+    <item>
+      <title>Proxmox Terraform Provider – Command injection via unquoted file name in stream upload</title>
+      <link>http://localhost:1313/advisories/proxmox-terraform-command-injection/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/proxmox-terraform-command-injection/</guid>
+      <description>The default stream upload builds a /bin/bash -c command with an unquoted attacker-controlled file_name, allowing arbitrary command execution on the Proxmox node through the provider&amp;#39;s SSH connection.</description>
+    </item>
+  </channel>
+</rss>

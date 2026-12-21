@@ -6,8 +6,64 @@
     <description>Recent content on n0rmh3ll</description>
     <generator>Hugo -- 0.170.1</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo Helm – New-chart lint bypass and Bash arithmetic injection in fold-changes.sh</title>
+      <link>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</guid>
+      <description>A new chart skipped change-fragment validation. After merge, Bash arithmetic evaluated attacker-controlled fragment values in the release fold job, immediately before the release App token was minted.</description>
+    </item>
+    <item>
+      <title>Argo Helm – Symlinked chart file leaks PGP signing key and passphrase</title>
+      <link>http://localhost:1313/advisories/argo-helm-signing-key-exposure/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argo-helm-signing-key-exposure/</guid>
+      <description>Helm v4.2.3 follows symlinks inside chart trees. A symlink to /proc/self/environ caused the signing key and passphrase to be embedded in the published, signed chart package.</description>
+    </item>
+    <item>
+      <title>Argo CD – Source integrity verification bypassed on cached Git file lookups</title>
+      <link>http://localhost:1313/advisories/argocd-gpg-verification-bypass/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argocd-gpg-verification-bypass/</guid>
+      <description>The repo-server checks its gitfiles cache before verifying source integrity, and the cache key omits the AppProject GPG policy. A permissive project can prime the shared cache so a strict project silently skips verification.</description>
+    </item>
+    <item>
+      <title>Argo CD – Project-scoped cluster delete permission can delete clusters in other projects</title>
+      <link>http://localhost:1313/advisories/argocd-cross-project-cluster-deletion/</link>
+      <pubDate>Wed, 04 Feb 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argocd-cross-project-cluster-deletion/</guid>
+      <description>A user allowed to delete clusters in one project can delete clusters belonging to other projects. Name-based deletion authorizes one cluster then deletes every same-name cluster using that cluster&amp;#39;s project for each check.</description>
+    </item>
+    <item>
+      <title>Argo CD – AppProject namespace and kind restrictions skipped for custom resources whose CRD is in the same sync</title>
+      <link>http://localhost:1313/advisories/argocd-appproject-resource-restriction-bypass/</link>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argocd-appproject-resource-restriction-bypass/</guid>
+      <description>The sync engine only runs AppProject permission checks for kinds the Kubernetes API server already knows. A custom resource whose CRD arrives in the same sync skips the check and is created in a forbidden namespace.</description>
+    </item>
+    <item>
+      <title>BHIMA – Case-variant password field bypasses PUT /users/:id protection</title>
+      <link>http://localhost:1313/advisories/bhima-password-mass-assignment/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/bhima-password-mass-assignment/</guid>
+      <description>An exact-case JavaScript password check plus case-insensitive SQL column resolution lets an authenticated user change another user&amp;#39;s password through raw mass assignment on PUT /users/:id.</description>
+    </item>
+    <item>
+      <title>Proxmox Terraform Provider – Path traversal permits arbitrary remote file write</title>
+      <link>http://localhost:1313/advisories/proxmox-terraform-path-traversal/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/proxmox-terraform-path-traversal/</guid>
+      <description>source_raw.file_name and source_file.file_name are joined into a remote path without containment checks. Dots-dot segments escape the datastore directory in both the stream and SFTP upload paths.</description>
+    </item>
+    <item>
+      <title>Proxmox Terraform Provider – Command injection via unquoted file name in stream upload</title>
+      <link>http://localhost:1313/advisories/proxmox-terraform-command-injection/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/proxmox-terraform-command-injection/</guid>
+      <description>The default stream upload builds a /bin/bash -c command with an unquoted attacker-controlled file_name, allowing arbitrary command execution on the Proxmox node through the provider&amp;#39;s SSH connection.</description>
+    </item>
     <item>
       <title>How DNS Actually Works: From Query to Resolution</title>
       <link>http://localhost:1313/posts/how-dns-actually-works/</link>
@@ -42,6 +98,13 @@
       <pubDate>Thu, 06 Nov 2025 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/posts/crocc-crew/</guid>
       <description>Full detailed walkthrough of the Crocc Crew room on TryHackMe</description>
+    </item>
+    <item>
+      <title>Resume</title>
+      <link>http://localhost:1313/resume/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/resume/</guid>
+      <description>Aswin B — Penetration Tester &amp;amp; Security Engineer.</description>
     </item>
   </channel>
 </rss>

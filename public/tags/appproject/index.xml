@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>AppProject on n0rmh3ll</title>
+    <link>http://localhost:1313/tags/appproject/</link>
+    <description>Recent content in AppProject on n0rmh3ll</description>
+    <generator>Hugo -- 0.170.1</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 10 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/appproject/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo CD – AppProject namespace and kind restrictions skipped for custom resources whose CRD is in the same sync</title>
+      <link>http://localhost:1313/advisories/argocd-appproject-resource-restriction-bypass/</link>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argocd-appproject-resource-restriction-bypass/</guid>
+      <description>The sync engine only runs AppProject permission checks for kinds the Kubernetes API server already knows. A custom resource whose CRD arrives in the same sync skips the check and is created in a forbidden namespace.</description>
+    </item>
+  </channel>
+</rss>

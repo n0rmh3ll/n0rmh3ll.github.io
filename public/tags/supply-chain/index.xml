@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Supply Chain on n0rmh3ll</title>
+    <link>http://localhost:1313/tags/supply-chain/</link>
+    <description>Recent content in Supply Chain on n0rmh3ll</description>
+    <generator>Hugo -- 0.170.1</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/supply-chain/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo Helm – New-chart lint bypass and Bash arithmetic injection in fold-changes.sh</title>
+      <link>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</guid>
+      <description>A new chart skipped change-fragment validation. After merge, Bash arithmetic evaluated attacker-controlled fragment values in the release fold job, immediately before the release App token was minted.</description>
+    </item>
+    <item>
+      <title>Argo Helm – Symlinked chart file leaks PGP signing key and passphrase</title>
+      <link>http://localhost:1313/advisories/argo-helm-signing-key-exposure/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argo-helm-signing-key-exposure/</guid>
+      <description>Helm v4.2.3 follows symlinks inside chart trees. A symlink to /proc/self/environ caused the signing key and passphrase to be embedded in the published, signed chart package.</description>
+    </item>
+    <item>
+      <title>Argo CD – Source integrity verification bypassed on cached Git file lookups</title>
+      <link>http://localhost:1313/advisories/argocd-gpg-verification-bypass/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/advisories/argocd-gpg-verification-bypass/</guid>
+      <description>The repo-server checks its gitfiles cache before verifying source integrity, and the cache key omits the AppProject GPG policy. A permissive project can prime the shared cache so a strict project silently skips verification.</description>
+    </item>
+  </channel>
+</rss>

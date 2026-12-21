@@ -6,8 +6,50 @@
     <description>Recent content in Tags on n0rmh3ll</description>
     <generator>Hugo -- 0.170.1</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo Helm</title>
+      <link>http://localhost:1313/tags/argo-helm/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/argo-helm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>CI/CD</title>
+      <link>http://localhost:1313/tags/ci/cd/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/ci/cd/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Command Injection</title>
+      <link>http://localhost:1313/tags/command-injection/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/command-injection/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Supply Chain</title>
+      <link>http://localhost:1313/tags/supply-chain/</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/supply-chain/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Helm</title>
+      <link>http://localhost:1313/tags/helm/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/helm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Secrets</title>
+      <link>http://localhost:1313/tags/secrets/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/secrets/</guid>
+      <description></description>
+    </item>
     <item>
       <title>DNS</title>
       <link>http://localhost:1313/tags/dns/</link>
@@ -44,6 +86,104 @@
       <description></description>
     </item>
     <item>
+      <title>Argo CD</title>
+      <link>http://localhost:1313/tags/argo-cd/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/argo-cd/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cache Poisoning</title>
+      <link>http://localhost:1313/tags/cache-poisoning/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/cache-poisoning/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>GPG</title>
+      <link>http://localhost:1313/tags/gpg/</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/gpg/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Account Takeover</title>
+      <link>http://localhost:1313/tags/account-takeover/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/account-takeover/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Authorization Bypass</title>
+      <link>http://localhost:1313/tags/authorization-bypass/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/authorization-bypass/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>BHIMA</title>
+      <link>http://localhost:1313/tags/bhima/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/bhima/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Mass Assignment</title>
+      <link>http://localhost:1313/tags/mass-assignment/</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/mass-assignment/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>File Write</title>
+      <link>http://localhost:1313/tags/file-write/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/file-write/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Path Traversal</title>
+      <link>http://localhost:1313/tags/path-traversal/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/path-traversal/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Proxmox</title>
+      <link>http://localhost:1313/tags/proxmox/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/proxmox/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RCE</title>
+      <link>http://localhost:1313/tags/rce/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/rce/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Terraform</title>
+      <link>http://localhost:1313/tags/terraform/</link>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/terraform/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AppProject</title>
+      <link>http://localhost:1313/tags/appproject/</link>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/appproject/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Kubernetes</title>
+      <link>http://localhost:1313/tags/kubernetes/</link>
+      <pubDate>Sat, 10 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/kubernetes/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Active Directory</title>
       <link>http://localhost:1313/tags/active-directory/</link>
       <pubDate>Wed, 11 Mar 2026 23:47:00 +0530</pubDate>
@@ -76,6 +216,13 @@
       <link>http://localhost:1313/tags/windows-server/</link>
       <pubDate>Wed, 11 Mar 2026 23:47:00 +0530</pubDate>
       <guid>http://localhost:1313/tags/windows-server/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>RBAC</title>
+      <link>http://localhost:1313/tags/rbac/</link>
+      <pubDate>Wed, 04 Feb 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tags/rbac/</guid>
       <description></description>
     </item>
     <item>

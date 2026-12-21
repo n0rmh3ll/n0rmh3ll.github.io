@@ -2,6 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:1313/advisories/argo-helm-release-workflow-rce/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/argo-helm-signing-key-exposure/</loc>
+    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/argocd-gpg-verification-bypass/</loc>
+    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/argocd-cross-project-cluster-deletion/</loc>
+    <lastmod>2026-02-04T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/argocd-appproject-resource-restriction-bypass/</loc>
+    <lastmod>2026-10-10T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/bhima-password-mass-assignment/</loc>
+    <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/proxmox-terraform-path-traversal/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/proxmox-terraform-command-injection/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/advisories/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/argo-helm/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/ci/cd/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/command-injection/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/supply-chain/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/helm/</loc>
+    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/secrets/</loc>
+    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:1313/tags/dns/</loc>
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
@@ -9,9 +60,6 @@
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/linux/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/</loc>
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/networking/</loc>
@@ -26,8 +74,47 @@
     <loc>http://localhost:1313/tags/system-internals/</loc>
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+    <loc>http://localhost:1313/tags/argo-cd/</loc>
+    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/cache-poisoning/</loc>
+    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/gpg/</loc>
+    <lastmod>2026-11-20T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/account-takeover/</loc>
+    <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/authorization-bypass/</loc>
+    <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/bhima/</loc>
+    <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/mass-assignment/</loc>
+    <lastmod>2026-11-11T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/file-write/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/path-traversal/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/proxmox/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/rce/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/terraform/</loc>
+    <lastmod>2026-10-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/appproject/</loc>
+    <lastmod>2026-10-10T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/kubernetes/</loc>
+    <lastmod>2026-10-10T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/active-directory/</loc>
     <lastmod>2026-03-11T23:47:00+05:30</lastmod>
@@ -46,6 +133,9 @@
   </url><url>
     <loc>http://localhost:1313/tags/windows-server/</loc>
     <lastmod>2026-03-11T23:47:00+05:30</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/tags/rbac/</loc>
+    <lastmod>2026-02-04T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/tags/adminsdholder/</loc>
     <lastmod>2025-12-17T00:00:00+00:00</lastmod>
@@ -87,5 +177,7 @@
     <lastmod>2025-11-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/resume/</loc>
   </url>
 </urlset>
