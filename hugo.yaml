@@ -37,11 +37,15 @@ menu:
     - identifier: posts
       name: Blog
       url: /posts/
+      weight: 19
+    - identifier: advisories
+      name: Advisories
+      url: /advisories/
       weight: 20
     - identifier: resume
       name: Resume
-      url: https://drive.google.com/file/d/1I6D_gqaVtZqxAjFm8TZw1UGHEFkV8XvL/view?usp=sharing
-      weight: 20
+      url: /resume/
+      weight: 21
 
 assets:
   favicon: "/favicon.ico"

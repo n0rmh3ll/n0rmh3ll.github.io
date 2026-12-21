@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{ $records := .Pages }}
+{{ $critical := 0 }}{{ $high := 0 }}{{ $moderate := 0 }}{{ $draft := 0 }}
+{{ range $records }}
+  {{ $s := .Params.severity | default "" }}
+  {{ if eq $s "Critical" }}{{ $critical = add $critical 1 }}{{ else if eq $s "High" }}{{ $high = add $high 1 }}{{ else if eq $s "Moderate" }}{{ $moderate = add $moderate 1 }}{{ end }}
+  {{ if eq (.Params.status | default "") "Draft" }}{{ $draft = add $draft 1 }}{{ end }}
+{{ end }}
+{{ $title := .Title }}
+<div class="advisory adv-index">
+  <div class="adv-crumb"><a href="/">Home</a> / <span>Advisories</span></div>
+
+  <div class="adv-hero">
+    <div class="adv-hero-top">
+      <span class="adv-kicker">n0rmh3ll // research archive</span>
+      <span class="adv-build">SYS.ADV.DB · v2.6</span>
+    </div>
+    <h1 class="adv-title" data-text="{{ $title }}">{{ $title }}</h1>
+    {{ with .Content }}<div class="adv-sub">{{ . }}</div>{{ end }}
+    <div class="adv-stats">
+      <div class="adv-stat"><b>{{ len $records }}</b><span>RECORDS</span></div>
+      <div class="adv-stat"><b>{{ $critical }}</b><span>CRITICAL</span></div>
+      <div class="adv-stat"><b>{{ $high }}</b><span>HIGH</span></div>
+      <div class="adv-stat"><b>{{ $moderate }}</b><span>MODERATE</span></div>
+      <div class="adv-stat"><b>{{ $draft }}</b><span>IN DISCLOSURE</span></div>
+    </div>
+  </div>
+
+  <div class="adv-toolbar">
+    <div class="adv-filters">
+      <button class="adv-filter is-active" data-filter="all">ALL</button>
+      <button class="adv-filter" data-filter="Critical">CRITICAL</button>
+      <button class="adv-filter" data-filter="High">HIGH</button>
+      <button class="adv-filter" data-filter="Moderate">MODERATE</button>
+    </div>
+    <span class="adv-toolbar-note">SELECT A RECORD TO OPEN ITS CASE FILE</span>
+  </div>
+
+  <div class="adv-grid">
+  {{ range sort $records "Weight" "asc" }}
+    {{ $sev := .Params.severity | default "" }}
+    {{ $key := $sev | lower }}
+    {{ $date := .Date.Format "2006-01-02" }}
+    {{ with .Params.disclosed }}{{ $date = . }}{{ end }}
+    <a class="adv-card sev-{{ $key }}" href="{{ .Permalink }}" data-severity="{{ $sev }}">
+      <span class="adv-corner tl"></span><span class="adv-corner tr"></span>
+      <span class="adv-corner bl"></span><span class="adv-corner br"></span>
+      <div class="adv-card-top">
+        <span class="adv-card-id">{{ with .Params.ghsa }}{{ . }}{{ else }}DISCLOSURE{{ end }}</span>
+        <span class="adv-status{{ if eq (.Params.status | default "") "Draft" }} is-draft{{ end }}">{{ .Params.status | default "RECORD" }}</span>
+      </div>
+      <h2 class="adv-card-title">{{ .Title }}</h2>
+      <p class="adv-card-desc">{{ with .Params.description }}{{ . }}{{ end }}</p>
+      <div class="adv-card-meta">
+        <span>{{ with .Params.project }}{{ . }}{{ end }}</span>
+        <span>{{ $date }}</span>
+      </div>
+      <div class="adv-card-bottom">
+        <span class="adv-meter sev-{{ $key }}"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="adv-sev-label">{{ $sev | default "—" }}</span>
+      </div>
+      <span class="adv-card-arrow">↗</span>
+    </a>
+  {{ end }}
+  </div>
+</div>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.adv-filter');
+  var cards = document.querySelectorAll('.adv-card');
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var filter = button.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      button.classList.add('is-active');
+      cards.forEach(function (card) {
+        card.classList.toggle('is-hidden', filter !== 'all' && card.getAttribute('data-severity') !== filter);
+      });
+    });
+  });
+})();
+</script>
+{{ end }}

@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{ $sev := .Params.severity | default "Disclosed" }}
+{{ $key := $sev | lower }}
+{{ $angle := "120deg" }}{{ $dialColor := "#00ff8c" }}
+{{ if eq $key "critical" }}{{ $angle = "300deg" }}{{ $dialColor = "#ff5c6c" }}{{ else if eq $key "high" }}{{ $angle = "240deg" }}{{ $dialColor = "#ff5c6c" }}{{ else if eq $key "moderate" }}{{ $angle = "160deg" }}{{ $dialColor = "#ffb347" }}{{ end }}
+{{ $title := .Title }}
+{{ $ghsa := .Params.ghsa | default "" }}
+<div class="advisory adv-case sev-{{ $key }}">
+  <div class="adv-crumb">
+    <a href="/">Home</a> / <a href="/advisories/">Advisories</a> / <span>{{ $title }}</span>
+  </div>
+
+  <header class="adv-case-head">
+    <div class="adv-case-id">
+      <span class="adv-kicker">CASE FILE // {{ with $ghsa }}{{ . }}{{ else }}DISCLOSURE{{ end }}</span>
+      <span class="adv-status{{ if eq (.Params.status | default "") "Draft" }} is-draft{{ end }}">{{ .Params.status | default "RECORD" }}</span>
+    </div>
+    <h1 class="adv-title" data-text="{{ $title }}">{{ $title }}</h1>
+    {{ with .Params.description }}<p class="adv-sub">{{ . }}</p>{{ end }}
+  </header>
+
+  <div class="adv-case-layout">
+    <aside class="adv-rail">
+      <div class="adv-rail-panel">
+        <div class="adv-panel-label">SEVERITY INDEX</div>
+        <div class="adv-dial" style="--dial-angle:{{ $angle }}; --dial-color:{{ $dialColor }}">
+          <div class="adv-dial-core">
+            <b>{{ $sev }}</b>
+            <span>{{ with .Params.cvss }}{{ . }}/10{{ else }}CVSS {{ .Params.cvss_version | default "—" }}{{ end }}</span>
+          </div>
+        </div>
+        <div class="adv-meter sev-{{ $key }}"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="adv-rail-panel">
+        <div class="adv-panel-label">RECORD</div>
+        <dl class="adv-kv">
+          <dt>PROJECT</dt><dd>{{ with .Params.project }}{{ . }}{{ else }}—{{ end }}</dd>
+          <dt>ADVISORY</dt><dd>{{ with $ghsa }}<a href="https://github.com/advisories/{{ . }}">{{ . }}</a>{{ else }}—{{ end }}</dd>
+          <dt>CVE</dt><dd>{{ with .Params.cve }}{{ . }}{{ else }}NOT ASSIGNED{{ end }}</dd>
+          <dt>DISCLOSED</dt><dd>{{ with .Params.disclosed }}{{ . }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</dd>
+          <dt>AFFECTED</dt><dd>{{ with .Params.affected }}{{ . }}{{ else }}—{{ end }}</dd>
+          <dt>PATCHED</dt><dd>{{ with .Params.patched }}{{ . }}{{ else }}—{{ end }}</dd>
+        </dl>
+      </div>
+
+      {{ with .Params.vector }}
+      <div class="adv-rail-panel">
+        <div class="adv-panel-label">CVSS VECTOR</div>
+        <code class="adv-vector">{{ . }}</code>
+        {{ with $.Params.cwe }}<div class="adv-cwes">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+      </div>
+      {{ end }}
+    </aside>
+
+    <article class="adv-body">
+      {{ .Content }}
+    </article>
+  </div>
+
+  <footer class="adv-case-foot">
+    <a href="/advisories/">← ALL ADVISORIES</a>
+    <span>REPORTED BY n0rmh3ll · RESPONSIBLE DISCLOSURE</span>
+  </footer>
+</div>
+{{ end }}
