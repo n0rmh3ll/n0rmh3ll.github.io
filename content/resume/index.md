@@ -97,5 +97,5 @@ Eight published GitHub Security Advisories with accepted Reporter credit. Full w
 
 ## Education
 
-- **B.Tech – Cyber Security** (Completed) | University College of Engineering, Idukki, Kerala | 2022 – 2026
+- **B.Tech – Cyber Security** | University College of Engineering, Idukki, Kerala | 2022 – 2026
 - **Higher Secondary – Computer Science** | 2020 – 2022
