@@ -412,6 +412,7 @@ h1[data-text]:not(.adv-title):not(.resume-name):hover::after { opacity: .75; }
   .resume-body table, .resume-body li { break-inside: avoid; }
 }
 
+
 /* ===== Blog / post listing ===== */
 body.list main { counter-reset: blogpost; }
 body.list .page-header { position: relative; border-bottom: 1px solid var(--adv-line); padding-bottom: 14px; margin-bottom: 22px; }
@@ -467,3 +468,40 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+
+{{- /* Structured data: bind "Aswin B" and "n0rmh3ll" as one Person entity */ -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" "Aswin B"
+  "alternateName" (slice "n0rmh3ll" "AswiN B")
+  "jobTitle" "Penetration Tester & Security Engineer"
+  "description" "Aswin B (n0rmh3ll) is a Penetration Tester and Security Engineer from Trivandrum, Kerala, India, specializing in web, API, Android, and Active Directory security assessments, red teaming, and responsible vulnerability disclosure."
+  "url" "https://n0rmh3ll.github.io/"
+  "email" "mailto:rootaswin@gmail.com"
+  "image" "https://n0rmh3ll.github.io/content/profile-pic.png"
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Trivandrum" "addressRegion" "Kerala" "addressCountry" "IN")
+  "sameAs" (slice
+    "https://github.com/n0rmh3ll"
+    "https://www.linkedin.com/in/rootaswin"
+    "https://x.com/n0rmh3ll"
+    "https://n0rmh3ll.github.io/"
+  )
+  "knowsAbout" (slice "Penetration Testing" "Application Security" "API Security" "Android Security" "Active Directory" "Red Teaming" "Vulnerability Research" "Offensive Security")
+  "hasCredential" (slice
+    (dict "@type" "EducationalOccupationalCredential" "name" "Certified Red Team Professional (CRTP)" "recognizedBy" (dict "@type" "Organization" "name" "Altered Security"))
+    (dict "@type" "EducationalOccupationalCredential" "name" "eJPT v2" "recognizedBy" (dict "@type" "Organization" "name" "INE"))
+    (dict "@type" "EducationalOccupationalCredential" "name" "PT1" "recognizedBy" (dict "@type" "Organization" "name" "TryHackMe"))
+  )
+  "award" (slice "IndiaSkills Cyber Security 2026 National Silver Medalist" "IndiaSkills South Regional Gold Medalist" "Twilight Hack 2024 First Place")
+}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- if or (eq .RelPermalink "/about/") (eq .RelPermalink "/resume/") }}
+<script type="application/ld+json">{{ dict
+  "@context" "https://schema.org"
+  "@type" "ProfilePage"
+  "mainEntity" $person
+  "url" .Permalink
+  "dateModified" (.Lastmod.Format "2006-01-02")
+ | jsonify | safeJS }}</script>
+{{- end }}

@@ -1,16 +1,36 @@
 baseURL: "https://n0rmh3ll.github.io/"
 publishDir: "public"
 languageCode: en-us
-title: "n0rmh3ll"
+title: "Aswin B (n0rmh3ll)"
 theme: PaperMod
 
 params:
+  label:
+    text: "n0rmh3ll"
   defaultTheme: dark
   disableThemeToggle: true
-  # Add this block to fix the RSS "Author" error
-  author: "n0rmh3ll"
+  author: "Aswin B (n0rmh3ll)"
+  description: "Aswin B (n0rmh3ll) is a Penetration Tester and Security Engineer from Trivandrum, Kerala, India, specializing in web, API, Android, and Active Directory security assessments, red teaming, and responsible vulnerability disclosure."
+  keywords:
+    - "Aswin B"
+    - "n0rmh3ll"
+    - "Penetration Tester"
+    - "Security Engineer"
+    - "Offensive Security"
+    - "Red Team"
+    - "Vulnerability Research"
+    - "Active Directory"
+    - "GitHub Security Advisories"
+    - "Trivandrum"
 
 
+
+  schema:
+    publisherType: Person
+    sameAs:
+      - "https://github.com/n0rmh3ll"
+      - "https://www.linkedin.com/in/rootaswin"
+      - "https://x.com/n0rmh3ll"
 
   socialIcons:
     - name: linkedin
@@ -46,6 +66,10 @@ menu:
       name: Resume
       url: /resume/
       weight: 21
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 22
 
 assets:
   favicon: "/favicon.ico"

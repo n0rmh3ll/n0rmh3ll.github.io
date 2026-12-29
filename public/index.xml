@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>n0rmh3ll</title>
+    <title>Aswin B (n0rmh3ll)</title>
     <link>http://localhost:1313/</link>
-    <description>Recent content on n0rmh3ll</description>
+    <description>Recent content on Aswin B (n0rmh3ll)</description>
     <generator>Hugo -- 0.170.1</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Argo Helm – New-chart lint bypass and Bash arithmetic injection in fold-changes.sh</title>
@@ -65,6 +65,13 @@
       <description>The default stream upload builds a /bin/bash -c command with an unquoted attacker-controlled file_name, allowing arbitrary command execution on the Proxmox node through the provider&amp;#39;s SSH connection.</description>
     </item>
     <item>
+      <title>About Aswin B (n0rmh3ll) — Penetration Tester &amp; Security Engineer</title>
+      <link>http://localhost:1313/about/</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/about/</guid>
+      <description>Background, skills, certifications, awards, and responsible vulnerability disclosures of Aswin B (n0rmh3ll), offensive security researcher from Trivandrum, India.</description>
+    </item>
+    <item>
       <title>How DNS Actually Works: From Query to Resolution</title>
       <link>http://localhost:1313/posts/how-dns-actually-works/</link>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
@@ -100,11 +107,11 @@
       <description>Full detailed walkthrough of the Crocc Crew room on TryHackMe</description>
     </item>
     <item>
-      <title>Resume</title>
+      <title>Resume — Aswin B (n0rmh3ll)</title>
       <link>http://localhost:1313/resume/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/resume/</guid>
-      <description>Aswin B — Penetration Tester &amp;amp; Security Engineer.</description>
+      <description>Resume of Aswin B (n0rmh3ll), Penetration Tester and Security Engineer from Trivandrum, Kerala, India — experience, skills, certifications, awards, and GitHub Security Advisories.</description>
     </item>
   </channel>
 </rss>

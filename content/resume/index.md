@@ -1,6 +1,7 @@
 ---
-title: "Resume"
-description: "Aswin B — Penetration Tester & Security Engineer."
+title: "Resume — Aswin B (n0rmh3ll)"
+description: "Resume of Aswin B (n0rmh3ll), Penetration Tester and Security Engineer from Trivandrum, Kerala, India — experience, skills, certifications, awards, and GitHub Security Advisories."
+keywords: ["Aswin B", "n0rmh3ll", "Resume", "Penetration Tester", "Security Engineer", "Offensive Security", "CRTP", "GitHub Security Advisories"]
 type: resume
 draft: false
 name: "ASWIN B"
@@ -12,6 +13,8 @@ github: "github.com/n0rmh3ll"
 linkedin: "linkedin.com/in/rootaswin"
 doc: "https://docs.google.com/document/d/1oHUXeJ_PtqWZvT1FrY7Cl1Kq5SX_YuN7/edit?usp=sharing&ouid=111195859166186409144&rtpof=true&sd=true"
 ---
+
+Also known online as **n0rmh3ll** · more background on the [About page](/about/).
 
 ## Professional Summary
 
@@ -90,10 +93,9 @@ Eight published GitHub Security Advisories with accepted Reporter credit. Full w
 ## Community & Knowledge Sharing
 
 - Kerala Police Cyberdome – Contributed to cybersecurity research, cyber-resilience activities, threat analysis, and awareness initiatives.
-- CyberBee Academy – Delivered practical cybersecurity and ethical hacking training, mentoring learners through hands-on security labs.
 - Participated in cybersecurity communities, workshops, and security awareness activities.
 
 ## Education
 
-- **B.Tech – Cyber Security** | University College of Engineering, Idukki, Kerala | 2022 – 2026
+- **B.Tech – Cyber Security** (Completed) | University College of Engineering, Idukki, Kerala | 2022 – 2026
 - **Higher Secondary – Computer Science** | 2020 – 2022
