@@ -3,11 +3,13 @@ title: "About Aswin B (n0rmh3ll) — Penetration Tester & Security Engineer"
 date: 2026-12-30
 publishDate: 2026-12-28
 draft: false
+aliases:
+  - "/resume/"
 description: "Background, skills, certifications, awards, and responsible vulnerability disclosures of Aswin B (n0rmh3ll), offensive security researcher from Trivandrum, India."
 keywords: ["Aswin B", "n0rmh3ll", "Aswin B penetration tester", "n0rmh3ll security researcher", "Penetration Tester Kerala", "Security Engineer India", "Offensive Security", "Red Team", "GitHub Security Advisories", "Active Directory"]
 ---
 
-I'm **Aswin B** — online as **n0rmh3ll**. I break down applications, APIs, and networks to find the weaknesses before someone else does, and I write up what I learn along the way. This page is the longer story behind the name; the [Resume](/resume/) has the structured version.
+I'm **Aswin B** — online as **n0rmh3ll**. I break down applications, APIs, and networks to find the weaknesses before someone else does, and I write up what I learn along the way. For the full structured CV, see my [Resume (Google Doc) ↗](https://docs.google.com/document/d/1oHUXeJ_PtqWZvT1FrY7Cl1Kq5SX_YuN7/edit?usp=sharing&ouid=111195859166186409144&rtpof=true&sd=true).
 
 ## What I do
 

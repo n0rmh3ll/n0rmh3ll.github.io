@@ -50,7 +50,7 @@
         <span class="adv-status{{ if eq (.Params.status | default "") "Draft" }} is-draft{{ end }}">{{ .Params.status | default "RECORD" }}</span>
       </div>
       <h2 class="adv-card-title">{{ .Title }}</h2>
-      <p class="adv-card-desc">{{ with .Params.description }}{{ . }}{{ end }}</p>
+      <p class="adv-card-desc">{{ with .Description }}{{ . }}{{ end }}</p>
       <div class="adv-card-meta">
         <span>{{ with .Params.project }}{{ . }}{{ end }}</span>
         <span>{{ $date }}</span>

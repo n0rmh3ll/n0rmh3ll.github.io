@@ -328,117 +328,6 @@ h1[data-text]:not(.adv-title):not(.resume-name):hover::after { opacity: .75; }
 }
 
  
-.resume {
-  --adv-green: #00ff8c;
-  --adv-red: #ff5c6c;
-  --adv-panel: #0a0e0f;
-  --adv-line: #1d2b28;
-  --adv-dim: #6d817b;
-  --adv-text: #c3d2cd;
-  --adv-bright: #e8f6f0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
-  padding: 4px 0 60px;
-}
-.resume a { color: var(--adv-green); text-decoration: none; }
-.resume a:hover { text-decoration: none; border-bottom-color: var(--adv-green); }
-.resume-crumb {
-  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--adv-dim); margin: 6px 0 26px;
-}
-.resume-crumb a { color: var(--adv-dim); border-bottom: 1px solid transparent; }
-.resume-crumb span { color: var(--adv-green); }
-.resume-head {
-  position: relative; border: 1px solid var(--adv-line); background: var(--adv-panel);
-  padding: 28px 28px 26px; margin-bottom: 30px; overflow: hidden;
-}
-.resume-head::before, .resume-head::after {
-  content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--adv-green); pointer-events: none;
-}
-.resume-head::before { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
-.resume-head::after { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
-.resume-sys {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  font-size: .64rem; letter-spacing: .1em; color: var(--adv-dim);
-  border-bottom: 1px solid var(--adv-line); padding-bottom: 12px; margin-bottom: 20px;
-}
-.resume-led { width: 7px; height: 7px; border-radius: 50%; background: var(--adv-green); box-shadow: 0 0 8px var(--adv-green); animation: adv-pulse 1.6s infinite; }
-.resume-prompt { color: var(--adv-green); }
-.resume-sys-status { margin-left: auto; color: var(--adv-green); }
-.resume-cursor { width: 7px; height: 12px; background: var(--adv-green); animation: adv-blink 1s steps(1) infinite; }
-@keyframes adv-pulse { 50% { opacity: .3; } }
-@keyframes adv-blink { 50% { opacity: 0; } }
-.resume-head-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-.resume-kicker { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--adv-green); }
-.resume-tag { font-size: .6rem; letter-spacing: .14em; color: var(--adv-green); opacity: .8; }
-.resume-name {
-  position: relative; display: inline-block;
-  font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1; font-weight: 700;
-  letter-spacing: -.04em; margin: 20px 0 10px; color: var(--adv-bright);
-}
-.resume-name::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 74px; height: 3px; background: var(--adv-green); box-shadow: 0 0 12px var(--adv-green); }
-.resume-name:hover::before, .resume-name:hover::after {
-  content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
-}
-.resume-name:hover::before { color: var(--adv-green); transform: translate(-2px, -1px); clip-path: inset(0 0 52% 0); opacity: .75; }
-.resume-name:hover::after {
-  content: attr(data-text); color: var(--adv-red); transform: translate(2px, 1px);
-  clip-path: inset(52% 0 0 0); opacity: .75; width: auto; height: auto; background: none; box-shadow: none; bottom: auto;
-}
-.resume-role { font-size: .78rem; letter-spacing: .16em; color: var(--adv-text); opacity: .85; margin: 0 0 20px; }
-.resume-contact { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .76rem; color: var(--adv-dim); }
-.resume-contact a { color: var(--adv-bright); border-bottom: 1px dashed var(--adv-dim); }
-.resume-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.resume-links a { font-size: .66rem; letter-spacing: .06em; border: 1px solid var(--adv-line); padding: 6px 10px; color: var(--adv-green); }
-.resume-links a:hover { border-color: var(--adv-green); }
-.resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.resume-btn {
-  font-size: .7rem; letter-spacing: .12em; padding: 10px 16px;
-  border: 1px solid var(--adv-line); color: var(--adv-text); background: transparent;
-  transition: border-color .2s, color .2s, background .2s, box-shadow .2s;
-}
-.resume-btn:hover { border-color: var(--adv-green); color: var(--adv-green); background: rgba(0,255,140,.05); }
-.resume-btn.primary { border-color: var(--adv-green); color: var(--adv-green); font-weight: 600; }
-.resume-btn.primary:hover { border-color: var(--adv-green); color: var(--adv-green); background: rgba(0,255,140,.06); box-shadow: 0 0 16px rgba(0,255,140,.12); }
-.resume-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
-.resume-jump a { font-size: .62rem; letter-spacing: .1em; color: var(--adv-dim); border: 1px solid var(--adv-line); padding: 6px 9px; }
-.resume-jump a:hover { color: var(--adv-green); border-color: var(--adv-green); background: rgba(0,255,140,.05); }
-
- 
-.resume-body h2 {
-  font-size: 1.05rem; color: var(--adv-bright); letter-spacing: .04em;
-  border-bottom: 1px solid var(--adv-line); padding-bottom: 9px; margin: 34px 0 16px;
-}
-.resume-body h2::before { content: "// "; color: var(--adv-green); opacity: .85; }
-.resume-body h3 { font-size: .9rem; color: var(--adv-green); margin: 24px 0 4px; }
-.resume-body h3 + p { margin: 0 0 12px !important; font-size: .72rem; letter-spacing: .1em; color: var(--adv-green) !important; }
-.resume-body p, .resume-body li { font-size: .85rem; line-height: 1.75; color: var(--adv-text); }
-.resume-body ul { padding-left: 20px; }
-.resume-body li { margin-bottom: 6px; }
-.resume-body li::marker { color: var(--adv-green); }
-.resume-body strong { color: var(--adv-bright); }
-.resume-body table { width: 100%; border-collapse: collapse; font-size: .78rem; margin: 10px 0 18px; }
-.resume-body table th, .resume-body table td { border: 1px solid var(--adv-line); padding: 9px 11px; text-align: left; vertical-align: top; }
-.resume-body table th { color: var(--adv-green); font-weight: 400; background: var(--adv-panel); white-space: nowrap; }
-.resume-body table td { color: var(--adv-text); }
-.resume-body table td:first-child { color: var(--adv-bright); }
-.resume-body a { border-bottom: 1px dashed var(--adv-dim); }
-.resume-body a:hover { border-bottom-color: var(--adv-green); }
-.resume-foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-  border-top: 1px solid var(--adv-line); margin-top: 40px; padding-top: 14px;
-  font-size: .64rem; letter-spacing: .14em; color: var(--adv-dim);
-}
-
-@media print {
-  .resume { padding: 0; font-size: 11px; }
-  .resume-crumb, .resume-actions, .resume-foot, .resume-sys, .resume-jump, #menu, .header, .footer { display: none !important; }
-  .resume-head { border: 0; padding: 0; }
-  .resume-body h2 { margin-top: 18px; }
-  .resume-body table, .resume-body li { break-inside: avoid; }
-}
-
-
- 
 body.list main { counter-reset: blogpost; }
 body.list .page-header { position: relative; border-bottom: 1px solid var(--adv-line); padding-bottom: 14px; margin-bottom: 22px; }
 body.list .page-header::before {
@@ -521,11 +410,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/resume/" title="Resume">
-                    <span>Resume</span>
-                </a>
-            </li>
-            <li>
                 <a href="http://localhost:1313/about/" title="About">
                     <span>About</span>
                 </a>
@@ -582,7 +466,7 @@ The controller passes the request body directly into UPDATE user SET ? WHERE id 
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">Aswin B (n0rmh3ll)</a></span> 
+        <span>© 2026 <a href="https://github.com/n0rmh3ll">Aswin B (n0rmh3ll)</a></span> 
 
 
 

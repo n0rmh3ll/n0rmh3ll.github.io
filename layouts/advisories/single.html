@@ -16,7 +16,7 @@
       <span class="adv-status{{ if eq (.Params.status | default "") "Draft" }} is-draft{{ end }}">{{ .Params.status | default "RECORD" }}</span>
     </div>
     <h1 class="adv-title" data-text="{{ $title }}">{{ $title }}</h1>
-    {{ with .Params.description }}<p class="adv-sub">{{ . }}</p>{{ end }}
+    {{ with .Description }}<p class="adv-sub">{{ . }}</p>{{ end }}
   </header>
 
   <div class="adv-case-layout">
